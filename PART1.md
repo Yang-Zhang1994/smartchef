@@ -23,9 +23,9 @@ We are using Prisma to model the data. The application includes a junction table
 
 ```mermaid
 erDiagram
-    USER ||--o{ RECIPE : "uploads"
-    RECIPE ||--o{ RECIPE_INGREDIENT : "requires"
-    INGREDIENT ||--o{ RECIPE_INGREDIENT : "is used in"
+    USER ||--o{ RECIPE : "User.id -> Recipe.authorId"
+    RECIPE ||--o{ RECIPE_INGREDIENT : "Recipe.id -> Recipe_Ingredient.recipeId"
+    INGREDIENT ||--o{ RECIPE_INGREDIENT : "Ingredient.id -> Recipe_Ingredient.ingredientId"
 
     USER {
         Int id PK
