@@ -6,6 +6,27 @@ import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
+/**
+ * Local dev: Lax is enough (same-site enough for localhost:5173 → :4000).
+ * Render/Vercel: `NODE_ENV=production` → None + Secure so `fetch(..., credentials)` sends cookies cross-origin.
+ */
+function authCookieOptions() {
+  if (process.env.NODE_ENV === "production") {
+    return {
+      httpOnly: true,
+      sameSite: "none",
+      secure: true,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    };
+  }
+  return {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: false,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  };
+}
+
 function userPublic(user) {
   return {
     id: user.id,
@@ -52,11 +73,7 @@ router.post("/register", async (req, res) => {
   const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, {
     expiresIn: "7d",
   });
-  res.cookie("token", token, {
-    httpOnly: true,
-    sameSite: "lax",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
+  res.cookie("token", token, authCookieOptions());
 
   return res.status(201).json({ user: userPublic(user) });
 });
@@ -83,17 +100,19 @@ router.post("/login", async (req, res) => {
   const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, {
     expiresIn: "7d",
   });
-  res.cookie("token", token, {
-    httpOnly: true,
-    sameSite: "lax",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
+  res.cookie("token", token, authCookieOptions());
 
   return res.json({ user: userPublic(user) });
 });
 
 router.post("/logout", requireAuth, (req, res) => {
-  res.clearCookie("token", { sameSite: "lax" });
+  const o = authCookieOptions();
+  res.clearCookie("token", {
+    httpOnly: o.httpOnly,
+    sameSite: o.sameSite,
+    secure: o.secure,
+    path: "/",
+  });
   return res.json({ ok: true });
 });
 

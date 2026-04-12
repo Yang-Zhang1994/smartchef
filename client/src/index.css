@@ -257,6 +257,14 @@ a:hover {
 
 .btn:hover {
   background: var(--accent-hover);
+  /* Override global `a:hover` (it used accent-hover as text color = same as this bg → invisible) */
+  color: #fff;
+  text-decoration: none;
+}
+
+[data-theme="dark"] .btn:hover {
+  /* Hover bg is light orange; dark text reads better than white */
+  color: var(--bg-primary);
 }
 
 .btn:disabled {
@@ -272,6 +280,8 @@ a:hover {
 
 .btn-secondary:hover {
   background: var(--border-color);
+  color: var(--text-primary);
+  text-decoration: none;
 }
 
 .theme-toggle {
