@@ -1,14 +1,26 @@
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+
 export async function apiFetch(path, options = {}) {
   const { headers: userHeaders, ...init } = options;
   const headers = { ...userHeaders };
   if (init.body != null) {
     headers["Content-Type"] = headers["Content-Type"] || "application/json";
   }
-  const res = await fetch(path, {
+  const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+  const res = await fetch(url, {
     credentials: "include",
     ...init,
     headers,
   });
+  if (res.status === 204) {
+    if (!res.ok) {
+      const err = new Error(res.statusText || "Request failed");
+      err.status = res.status;
+      throw err;
+    }
+    return null;
+  }
+
   const text = await res.text();
   let data = null;
   if (text) {
@@ -46,9 +58,21 @@ export function logoutUser() {
   return apiFetch("/api/logout", { method: "POST", body: "{}" });
 }
 
-export function fetchRecipes({ limit = 20, offset = 0 } = {}) {
-  const q = new URLSearchParams({ limit: String(limit), offset: String(offset) });
-  return apiFetch(`/api/recipes?${q}`);
+export function fetchRecipes({ limit = 20, offset = 0, q, authorId } = {}) {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    offset: String(offset),
+  });
+  const qs = typeof q === "string" ? q.trim() : "";
+  if (qs) params.set("q", qs);
+  if (authorId != null && authorId !== "" && Number(authorId) > 0) {
+    params.set("authorId", String(authorId));
+  }
+  return apiFetch(`/api/recipes?${params}`);
+}
+
+export function fetchRecipe(id) {
+  return apiFetch(`/api/recipes/${encodeURIComponent(String(id))}`);
 }
 
 export function createRecipe(payload) {
@@ -56,4 +80,75 @@ export function createRecipe(payload) {
     method: "POST",
     body: JSON.stringify(payload),
   });
+}
+
+export function updateRecipe(id, payload) {
+  return apiFetch(`/api/recipes/${encodeURIComponent(String(id))}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteRecipe(id) {
+  return apiFetch(`/api/recipes/${encodeURIComponent(String(id))}`, {
+    method: "DELETE",
+  });
+}
+
+export function fetchIngredients({ limit = 200, offset = 0, q } = {}) {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    offset: String(offset),
+  });
+  const qs = typeof q === "string" ? q.trim() : "";
+  if (qs) params.set("q", qs);
+  return apiFetch(`/api/ingredients?${params}`);
+}
+
+export function createIngredient(payload) {
+  return apiFetch("/api/ingredients", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateIngredient(id, payload) {
+  return apiFetch(`/api/ingredients/${encodeURIComponent(String(id))}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteIngredient(id) {
+  return apiFetch(`/api/ingredients/${encodeURIComponent(String(id))}`, {
+    method: "DELETE",
+  });
+}
+
+export function fetchRecipesMatch({ ingredientIds = [], limit = 20, offset = 0 } = {}) {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    offset: String(offset),
+  });
+  const ids = Array.isArray(ingredientIds) ? ingredientIds.filter((n) => Number(n) > 0) : [];
+  if (ids.length) params.set("ingredientIds", ids.join(","));
+  return apiFetch(`/api/recipes/match?${params}`);
+}
+
+/** Spoonacular proxy (optional server key). */
+export function spoonacularByIngredients(ingredientsCommaSeparated, number = 10) {
+  const params = new URLSearchParams({
+    ingredients: ingredientsCommaSeparated,
+    number: String(number),
+  });
+  return apiFetch(`/api/external/spoonacular/by-ingredients?${params}`);
+}
+
+export function spoonacularRecipeSummary(spoonacularId) {
+  return apiFetch(`/api/external/spoonacular/recipes/${encodeURIComponent(String(spoonacularId))}/summary`);
+}
+
+export function spoonacularNutritionHint(title) {
+  const params = new URLSearchParams({ title });
+  return apiFetch(`/api/external/spoonacular/nutrition-hint?${params}`);
 }

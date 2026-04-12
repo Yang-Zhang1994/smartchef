@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export default function HomePage() {
+  const { user } = useAuth();
+
   return (
     <div>
       <h1 className="page-title">SmartChef</h1>
@@ -12,22 +15,36 @@ export default function HomePage() {
         Create an account to share your own recipes, or browse the community list to get inspired.
       </p>
       <div className="cta-row">
-        <Link to="/register" className="btn">
-          Create account
-        </Link>
-        <Link to="/login" className="btn btn-secondary">
-          Log in
-        </Link>
+        {!user ? (
+          <>
+            <Link to="/register" className="btn">
+              Create account
+            </Link>
+            <Link to="/login" className="btn btn-secondary">
+              Log in
+            </Link>
+          </>
+        ) : null}
         <Link to="/recipes" className="btn btn-secondary">
           Browse recipes
         </Link>
+        <Link to="/search" className="btn btn-secondary">
+          Search by ingredients
+        </Link>
+        {user ? (
+          <Link to="/recipes/new" className="btn">
+            Add recipe
+          </Link>
+        ) : null}
       </div>
       <div className="feature-grid">
         <div className="feature-card">
           <h3>Ingredient matching</h3>
           <p>
-            Plan meals around what is in your pantry. (Full matching and external API integration
-            arrive in Part 3.)
+            Search SmartChef by pantry items, then optionally query Spoonacular for global ideas and nutrition.
+          </p>
+          <p className="feature-card__link">
+            <Link to="/search">Open search →</Link>
           </p>
         </div>
         <div className="feature-card">

@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { loginUser } from "../api.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { applySession } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
@@ -32,8 +35,18 @@ export default function LoginPage() {
         email: email.trim().toLowerCase(),
         password,
       });
-      const role = data?.user?.role ?? "user";
-      navigate("/recipes", { state: { welcome: data?.user?.username, role } });
+      const u = data?.user;
+      if (u) applySession(u);
+      const role = u?.role ?? "user";
+      const from = location.state?.from;
+      const to =
+        typeof from === "string" &&
+        from.startsWith("/") &&
+        from !== "/login" &&
+        from !== "/register"
+          ? from
+          : "/recipes";
+      navigate(to, { state: { welcome: u?.username, role } });
     } catch (err) {
       setServerError(err.message || "Login failed");
     } finally {
@@ -91,7 +104,7 @@ export default function LoginPage() {
           {submitting ? "Signing in…" : "Log in"}
         </button>
       </form>
-      <p style={{ marginTop: "1rem", color: "var(--text-secondary)", fontSize: "0.9rem" }}>
+      <p className="form-footer-note">
         Need an account? <Link to="/register">Register</Link>
       </p>
     </div>

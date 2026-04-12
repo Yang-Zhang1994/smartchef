@@ -1,36 +1,64 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../api.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
+function buildRegErrors(email, password, username) {
+  const next = {};
+  const em = email.trim().toLowerCase();
+  if (!em) next.email = "Email is required";
+  else if (!emailOk(em)) next.email = "Enter a valid email";
+  if (!password) next.password = "Password is required";
+  else if (password.length < 8) next.password = "Use at least 8 characters";
+  if (!username.trim()) next.username = "Username is required";
+  else if (username.trim().length < 2) next.username = "Username must be at least 2 characters";
+  else if (username.trim().length > 50) next.username = "Username must be at most 50 characters";
+  return next;
+}
+
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const { applySession } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [touched, setTouched] = useState({
+    email: false,
+    username: false,
+    password: false,
+  });
+  const [submitAttempted, setSubmitAttempted] = useState(false);
 
-  function validate() {
+  useEffect(() => {
+    const full = buildRegErrors(email, password, username);
     const next = {};
-    const em = email.trim().toLowerCase();
-    if (!em) next.email = "Email is required";
-    else if (!emailOk(em)) next.email = "Enter a valid email";
-    if (!password) next.password = "Password is required";
-    else if (password.length < 8) next.password = "Use at least 8 characters";
-    if (!username.trim()) next.username = "Username is required";
-    else if (username.trim().length < 2) next.username = "Username must be at least 2 characters";
-    else if (username.trim().length > 50) next.username = "Username must be at most 50 characters";
+    for (const key of ["email", "username", "password"]) {
+      if (touched[key] || submitAttempted) {
+        if (full[key]) next[key] = full[key];
+      }
+    }
     setFieldErrors(next);
-    return Object.keys(next).length === 0;
-  }
+  }, [
+    email,
+    password,
+    username,
+    touched.email,
+    touched.username,
+    touched.password,
+    submitAttempted,
+  ]);
 
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
-    if (!validate()) return;
+    setSubmitAttempted(true);
+    const blocking = buildRegErrors(email, password, username);
+    if (Object.keys(blocking).length > 0) return;
     setSubmitting(true);
     try {
       const data = await registerUser({
@@ -38,8 +66,10 @@ export default function RegisterPage() {
         password,
         username: username.trim(),
       });
+      const u = data?.user;
+      if (u) applySession(u);
       navigate("/recipes", {
-        state: { welcome: data?.user?.username, role: data?.user?.role },
+        state: { welcome: u?.username, role: u?.role },
       });
     } catch (err) {
       setServerError(err.message || "Registration failed");
@@ -61,7 +91,10 @@ export default function RegisterPage() {
             type="email"
             autoComplete="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setTouched((t) => ({ ...t, email: true }));
+            }}
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? "reg-email-err" : undefined}
           />
@@ -78,7 +111,10 @@ export default function RegisterPage() {
             type="text"
             autoComplete="username"
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={(e) => {
+              setUsername(e.target.value);
+              setTouched((t) => ({ ...t, username: true }));
+            }}
             aria-invalid={Boolean(fieldErrors.username)}
             aria-describedby={fieldErrors.username ? "reg-username-err" : undefined}
           />
@@ -95,7 +131,10 @@ export default function RegisterPage() {
             type="password"
             autoComplete="new-password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setTouched((t) => ({ ...t, password: true }));
+            }}
             aria-invalid={Boolean(fieldErrors.password)}
             aria-describedby={fieldErrors.password ? "reg-password-err" : undefined}
           />
@@ -109,7 +148,7 @@ export default function RegisterPage() {
           {submitting ? "Creating…" : "Create account"}
         </button>
       </form>
-      <p style={{ marginTop: "1rem", color: "var(--text-secondary)", fontSize: "0.9rem" }}>
+      <p className="form-footer-note">
         Already have an account? <Link to="/login">Log in</Link>
       </p>
     </div>

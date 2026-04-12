@@ -92,7 +92,7 @@ router.post("/login", async (req, res) => {
   return res.json({ user: userPublic(user) });
 });
 
-router.post("/logout", (req, res) => {
+router.post("/logout", requireAuth, (req, res) => {
   res.clearCookie("token", { sameSite: "lax" });
   return res.json({ ok: true });
 });

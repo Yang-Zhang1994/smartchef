@@ -2,6 +2,28 @@
 
 **Instructor:** Cristian Penarrieta
 
+## SmartChef — project & deployment
+
+Recipe app (**SmartChef**): React client, Node/Express API, Prisma + **PostgreSQL** (Render/Neon/local Postgres). Users register, log in (HTTP-only cookie + JWT), browse and search recipes, filter by author, create/edit/delete own recipes (admins can manage ingredients). Optional Spoonacular proxy for global recipe ideas.
+
+### Deployment links
+
+Replace the placeholders below with your live URLs after you deploy (see your course deployment guide, e.g. Render, Fly.io, Railway, Netlify, Vercel).
+
+| Component | URL |
+| --- | --- |
+| **Client (React)** | https://final-project-kangaroo.vercel.app |
+| **API (Node / Express)** | https://smartchef-api-cf1g.onrender.com |
+| **Database** | [Render Dashboard](https://dashboard.render.com) |
+
+**Environment (production API):** set at least `DATABASE_URL`, `JWT_SECRET`, `PORT` (if required by host), `CLIENT_ORIGIN` (your deployed client origin, for CORS and cookies), and optional `SPOONACULAR_API_KEY`. Run `npx prisma migrate deploy` (or `db push` per your instructor) on the server after the first deploy.
+
+**Environment (production client build):** if the static site and API use **different** origins, create `client/.env.production` with `VITE_API_BASE_URL=<your API origin>` (no trailing slash), then `npm run build`. If you serve the built client **from the same origin** as the API (single service or CDN rewrites `/api` to the API), you can leave `VITE_API_BASE_URL` unset.
+
+**Local:** `api/` → `npm install` and `npm run dev` (port 4000). `client/` → `npm install` and `npm run dev` (port 5173; proxies `/api` to 4000).
+
+---
+
 ## Introduction
 
 This final project is a comprehensive assignment designed to assess your mastery of web development concepts covered throughout the course. It is a significant undertaking that will require substantial time and dedication. Please read this document thoroughly before beginning and plan your schedule accordingly to ensure timely completion.
