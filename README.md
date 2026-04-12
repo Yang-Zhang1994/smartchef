@@ -86,6 +86,8 @@ Populate example users and recipes:
 cd api && npm run db:seed
 ```
 
+This adds **60+ ingredients** and **30 recipes** with familiar dish names (e.g. Margherita pizza, tikka masala, pad thai). Re-running the seed skips any recipe whose title already matches one of those 30 names, so it stays safe to run more than once.
+
 Then you can sign in with:
 
 | Role | Email | Password | Try this |

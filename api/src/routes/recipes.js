@@ -47,7 +47,7 @@ router.get("/", async (req, res) => {
 
   const where = {
     AND: [
-      q ? { title: { contains: q } } : {},
+      q ? { title: { contains: q, mode: "insensitive" } } : {},
       authorFilter ? { authorId: authorFilter } : {},
     ],
   };

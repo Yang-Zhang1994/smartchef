@@ -39,7 +39,7 @@ router.get("/", async (req, res) => {
 
   const where = q
     ? {
-        name: { contains: q },
+        name: { contains: q, mode: "insensitive" },
       }
     : {};
 
