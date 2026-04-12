@@ -45,11 +45,17 @@ router.get("/", async (req, res) => {
       ? authorIdParsed
       : null;
 
+  const textSearch = q
+    ? {
+        OR: [
+          { title: { contains: q, mode: "insensitive" } },
+          { instructions: { contains: q, mode: "insensitive" } },
+        ],
+      }
+    : {};
+
   const where = {
-    AND: [
-      q ? { title: { contains: q, mode: "insensitive" } } : {},
-      authorFilter ? { authorId: authorFilter } : {},
-    ],
+    AND: [textSearch, authorFilter ? { authorId: authorFilter } : {}],
   };
 
   const [recipes, total] = await Promise.all([

@@ -129,7 +129,7 @@ export default function RecipesListPage() {
         {headerExtras}
         <div className="filters-toolbar card">
           <div className="form-group">
-            <label htmlFor="recipe-search">Search title</label>
+            <label htmlFor="recipe-search">Search recipes</label>
             <input id="recipe-search" type="search" value={searchInput} readOnly />
           </div>
         </div>
@@ -163,13 +163,13 @@ export default function RecipesListPage() {
         {headerExtras}
         <div className="filters-toolbar card">
           <div className="form-group">
-            <label htmlFor="recipe-search">Search title (debounced 300ms)</label>
+            <label htmlFor="recipe-search">Search recipes (debounced 300ms)</label>
             <input
               id="recipe-search"
               type="search"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search by title…"
+              placeholder="Title or instructions (any case)…"
               autoComplete="off"
             />
           </div>
@@ -202,13 +202,13 @@ export default function RecipesListPage() {
         {headerExtras}
         <div className="filters-toolbar card">
           <div className="form-group">
-            <label htmlFor="recipe-search">Search title (debounced 300ms)</label>
+            <label htmlFor="recipe-search">Search recipes (debounced 300ms)</label>
             <input
               id="recipe-search"
               type="search"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search by title…"
+              placeholder="Title or instructions (any case)…"
               autoComplete="off"
             />
           </div>
@@ -261,13 +261,13 @@ export default function RecipesListPage() {
       {headerExtras}
       <div className="filters-toolbar card">
         <div className="form-group">
-          <label htmlFor="recipe-search">Search title (debounced 300ms)</label>
+          <label htmlFor="recipe-search">Search recipes (debounced 300ms)</label>
           <input
             id="recipe-search"
             type="search"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Search by title…"
+            placeholder="Title or instructions (any case)…"
             autoComplete="off"
           />
         </div>
@@ -287,7 +287,7 @@ export default function RecipesListPage() {
       </div>
       <p className="page-lead">
         Showing {offset + 1}–{rangeEnd} of {total}
-        {debouncedQ.trim() ? ` · title contains “${debouncedQ.trim()}”` : ""}
+        {debouncedQ.trim() ? ` · matches “${debouncedQ.trim()}” in title or instructions` : ""}
         {authorFilter === "mine" ? " · your recipes only" : ""}
       </p>
       {deleteError ? (
