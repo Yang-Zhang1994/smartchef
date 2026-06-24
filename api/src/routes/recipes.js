@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
+import { asyncHandler } from "../lib/asyncHandler.js";
 import { requireAuth } from "../middleware/auth.js";
 import { requireRecipeOwnerOrAdmin } from "../middleware/recipeAccess.js";
 import { parsePositiveIntList } from "../lib/queryIds.js";
@@ -27,7 +28,7 @@ async function assertIngredientIdsExist(ingredientIds) {
   return count === ingredientIds.length;
 }
 
-router.get("/", async (req, res) => {
+router.get("/", asyncHandler(async (req, res) => {
   const limitRaw = req.query.limit;
   const offsetRaw = req.query.offset;
   const qRaw = req.query.q;
@@ -75,9 +76,9 @@ router.get("/", async (req, res) => {
     limit,
     offset,
   });
-});
+}));
 
-router.get("/match", async (req, res) => {
+router.get("/match", asyncHandler(async (req, res) => {
   const ids = parsePositiveIntList(req.query.ingredientIds);
   const limitRaw = req.query.limit;
   const offsetRaw = req.query.offset;
@@ -118,9 +119,9 @@ router.get("/match", async (req, res) => {
     offset,
     ingredientIds: ids,
   });
-});
+}));
 
-router.get("/:id", async (req, res) => {
+router.get("/:id", asyncHandler(async (req, res) => {
   const id = Number.parseInt(String(req.params.id), 10);
   if (!Number.isFinite(id) || id < 1) {
     return res.status(400).json({ error: "Invalid recipe id" });
@@ -150,9 +151,9 @@ router.get("/:id", async (req, res) => {
   }
 
   return res.json({ recipe });
-});
+}));
 
-router.post("/", requireAuth, async (req, res) => {
+router.post("/", requireAuth, asyncHandler(async (req, res) => {
   const body = req.body ?? {};
   const created = validateRecipeCreate(body);
   const ing = validateRecipeIngredientLines(body);
@@ -211,9 +212,9 @@ router.post("/", requireAuth, async (req, res) => {
     }
     throw e;
   }
-});
+}));
 
-router.put("/:id", requireAuth, requireRecipeOwnerOrAdmin, async (req, res) => {
+router.put("/:id", requireAuth, requireRecipeOwnerOrAdmin, asyncHandler(async (req, res) => {
   const id = req.recipeId;
   const body = req.body ?? {};
   const updated = validateRecipeUpdate(body);
@@ -275,9 +276,9 @@ router.put("/:id", requireAuth, requireRecipeOwnerOrAdmin, async (req, res) => {
     }
     throw e;
   }
-});
+}));
 
-router.delete("/:id", requireAuth, requireRecipeOwnerOrAdmin, async (req, res) => {
+router.delete("/:id", requireAuth, requireRecipeOwnerOrAdmin, asyncHandler(async (req, res) => {
   const id = req.recipeId;
   try {
     await prisma.recipe.delete({ where: { id } });
@@ -288,6 +289,6 @@ router.delete("/:id", requireAuth, requireRecipeOwnerOrAdmin, async (req, res) =
     }
     throw e;
   }
-});
+}));
 
 export default router;

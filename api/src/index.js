@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import { prisma } from "./lib/prisma.js";
 import authRoutes from "./routes/auth.js";
 import recipeRoutes from "./routes/recipes.js";
 import ingredientRoutes from "./routes/ingredients.js";
@@ -25,6 +26,16 @@ const pingHandler = (_req, res) => res.json({ pong: true });
 app.get("/ping", pingHandler);
 app.get("/api/ping", pingHandler);
 
+app.get("/api/health", async (_req, res) => {
+  try {
+    const recipes = await prisma.recipe.count();
+    res.json({ ok: true, recipes });
+  } catch (err) {
+    console.error("health check failed", err);
+    res.status(503).json({ ok: false, error: "Database unavailable" });
+  }
+});
+
 app.use(authRoutes);
 app.use("/api", authRoutes);
 app.use("/api/recipes", recipeRoutes);
@@ -34,9 +45,14 @@ app.use("/api/external/spoonacular", spoonacularRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
+  const code = err?.code;
+  if (code === "P1001" || code === "P1002" || code === "P1017") {
+    return res.status(503).json({ error: "Database unavailable" });
+  }
   res.status(500).json({ error: "Internal server error" });
 });
 
 app.listen(port, () => {
   console.log(`API listening on http://localhost:${port}`);
+  console.log(`CORS origin: ${clientOrigin}`);
 });

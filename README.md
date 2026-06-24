@@ -13,6 +13,8 @@ SmartChef is a recipe web app: browse and search community recipes, match recipe
 
 The live site uses **PostgreSQL** on Render behind the API.
 
+**If recipes do not load:** the Render Postgres instance may be suspended or expired. In [Render Dashboard](https://dashboard.render.com): create or resume a PostgreSQL database, set the web service `DATABASE_URL` (add `?sslmode=require` if missing), set `CLIENT_ORIGIN=https://final-project-kangaroo.vercel.app`, then redeploy. On boot, the API runs migrations and seeds sample data when the database is empty.
+
 ---
 
 ## What you can do
