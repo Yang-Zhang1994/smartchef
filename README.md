@@ -1,63 +1,37 @@
 # SmartChef
 
-SmartChef is a recipe web app: browse and search community recipes, match recipes to the ingredients you have (including optional ideas from Spoonacular), and—when you sign in—add and manage your own recipes. **Admin** accounts can maintain the shared ingredient list. Sign-in uses a secure **HTTP-only cookie** with a server-signed token.
+SmartChef is a full-stack recipe web app: browse and search community recipes, **match dishes to the ingredients you have**, and—when signed in—create and manage your own recipes. Admin accounts maintain the shared ingredient catalog. Authentication uses **bcrypt** password hashing and a **JWT** stored in an **HTTP-only cookie**.
 
 ---
 
-## Live app
+## Live demo
 
 | | Link |
 | --- | --- |
 | **Website** | https://final-project-kangaroo.vercel.app |
 | **API** | https://smartchef-api-cf1g.onrender.com |
 
-The live site uses **PostgreSQL on Render** behind the API. Free-tier Postgres may be **suspended after inactivity** or **removed after ~90 days**; the API web service can also spin down when idle (first request may take ~30–60s).
+Hosted on **Vercel** (client) and **Render** (API + PostgreSQL). The free tier may **sleep when idle**—the first visit after a while can take ~30–60s to wake up.
 
-### Restore production data
+**Try it:** open **Search**, pick a few pantry items (e.g. Garlic + Soy sauce), and browse matching recipes. Sample data includes **72 ingredients** and **51 recipes** grouped by cuisine so common combinations return results.
 
-If recipes do not load (`502` on `/api/recipes`):
+| Role | Email | Password |
+| --- | --- | --- |
+| **Admin** | `admin@seed.smartchef.local` | `SeedAdmin!99` |
+| **Member** | `cook@seed.smartchef.local` | `SeedCook!99` |
 
-1. [Render Dashboard](https://dashboard.render.com) → **+ New → PostgreSQL** (or **Resume** if the database still exists).
-2. Copy **External Database URL**; append `?sslmode=require` if missing.
-3. Open web service **`smartchef-api`** → **Environment** → set `DATABASE_URL`, confirm `CLIENT_ORIGIN=https://final-project-kangaroo.vercel.app`, then **Manual Deploy**.
-4. On first boot with an empty database, the API runs migrations and seeds sample data automatically.
-5. To **re-seed** after replacing the database (or to refresh recipe–ingredient links):
-
-```bash
-cd api
-export DATABASE_URL='postgresql://USER:PASS@HOST/DB?sslmode=require'
-npm run seed:force-recipes
-```
-
-Helper script (resume via API, verify connection, check live endpoints):
-
-```bash
-./scripts/render-db-recover.sh help
-```
+Deployment and database maintenance notes: **[docs/deployment.md](docs/deployment.md)**.
 
 ---
 
-## What you can do
+## Features
 
-- Create an account, sign in, and sign out  
-- Browse recipes, search with debounce, filter by author, and use pagination  
-- Open a recipe, add new ones, edit or delete your own  
-- **Search by ingredients** — SmartChef returns recipes that contain **all** selected pantry items (AND match), then optionally explore Spoonacular results  
-- Switch **light or dark theme** (saved on this device; first visit follows your system preference)  
-- **Admins:** add, edit, or remove ingredients on the catalog  
-
-### Ingredient matching examples
-
-Try **Search** on the live site with combinations such as:
-
-| Selected ingredients | Example matches |
-| --- | --- |
-| Garlic + Soy sauce | Teriyaki Chicken Bowl, Honey Garlic Chicken, Beef and Broccoli, … |
-| Pasta + Tomato + Garlic | Tomato Garlic Pasta, Creamy Tomato Pasta, One-Pot Pasta Primavera |
-| Chicken breast + Rice + Soy sauce | Teriyaki Chicken Bowl, Honey Garlic Chicken |
-| Shrimp + Garlic + Lemon | Garlic Butter Shrimp, Garlic Lemon Shrimp Pasta |
-
-Seed data groups recipes by cuisine family so common pantry combos overlap across multiple dishes.
+- Account registration, sign-in, and sign-out  
+- Recipe list with debounced search, author filter, and pagination  
+- Recipe detail, create, edit, and delete (own recipes only)  
+- **Ingredient search** — returns recipes that contain **all** selected items (AND match), with optional Spoonacular suggestions  
+- Light / dark theme (persisted locally; respects system preference on first visit)  
+- **Admin:** manage the shared ingredient catalog  
 
 ---
 
@@ -65,31 +39,30 @@ Seed data groups recipes by cuisine family so common pantry combos overlap acros
 
 | Layer | Technologies |
 | --- | --- |
-| **Website** | React 19, React Router 7, Vite 6 |
-| **API** | Node.js, Express, Prisma, PostgreSQL |
-| **Auth** | bcrypt password hashing, JWT in an HTTP-only cookie, CORS with credentials |
-| **Hosting** | Vercel (client), Render (API + Postgres) |
+| **Frontend** | React 19, React Router 7, Vite 6 |
+| **Backend** | Node.js, Express, Prisma ORM, PostgreSQL |
+| **Auth** | bcrypt, JWT in HTTP-only cookie, CORS with credentials |
+| **Testing** | Vitest, React Testing Library (8 tests) |
+| **Hosting** | Vercel, Render |
 
 ---
 
-## Project layout
+## Project structure
 
 ```
-client/                 # React app (Vite)
-api/                    # REST API and database layer (Prisma)
+client/                   # React SPA (Vite)
+api/                      # REST API + Prisma
   prisma/
-    seed-recipes-data.js  # 51 recipes with explicit ingredient links
-scripts/                # Render DB recovery helpers
-accessibility_reports/  # Accessibility score images (PNG)
+    seed-recipes-data.js  # Curated recipes with explicit ingredient links
+docs/deployment.md        # Production ops (Render / Vercel)
+accessibility_reports/    # Accessibility audit screenshots
 ```
 
 ---
 
-## Run SmartChef on your machine
+## Run locally
 
 ### 1. Database
-
-Example: run PostgreSQL with Docker.
 
 ```bash
 docker run --name smartchef-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=smartchef -p 5432:5432 -d postgres:16
@@ -102,12 +75,13 @@ cd api
 cp .env.example .env
 npm install
 npx prisma migrate dev
+npm run db:seed    # optional: demo users + sample recipes
 npm run dev
 ```
 
-In **`api/.env`**, set at least `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_ORIGIN=http://localhost:5173`. The API serves at **http://localhost:4000** unless you set `PORT`.
+Set `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_ORIGIN=http://localhost:5173` in **`api/.env`**. API default: **http://localhost:4000**.
 
-### 3. Website
+### 3. Client
 
 ```bash
 cd client
@@ -115,49 +89,16 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173**. While developing, requests to **`/api`** are forwarded to the API on port 4000.
+Open **http://localhost:5173** (`/api` is proxied to port 4000 in dev).
 
-### 4. Sample data
-
-Populate example users, **72 pantry ingredients**, and **51 recipes** with realistic ingredient links:
-
-```bash
-cd api && npm run db:seed
-```
-
-Re-running the seed is idempotent: existing recipe titles are skipped. To **replace all seeded recipes** (e.g. after a DB swap):
-
-```bash
-cd api && npm run seed:force-recipes
-```
-
-Demo accounts:
-
-| Role | Email | Password | Try this |
-| --- | --- | --- | --- |
-| **Admin** | `admin@seed.smartchef.local` | `SeedAdmin!99` | Ingredient catalog (admin-only) |
-| **Member** | `cook@seed.smartchef.local` | `SeedCook!99` | Posting and editing your own recipes |
-
----
-
-## Configuration
-
-See **`api/.env.example`** for all API variables (`DATABASE_URL`, `JWT_SECRET`, `CLIENT_ORIGIN`, optional Spoonacular keys, etc.).
-
-For a **production build** of the website when it is hosted on a different domain than the API, set **`VITE_API_BASE_URL`** to the public API URL (no trailing slash) before running `npm run build` in `client/`.
-
----
-
-## Automated tests
+### Tests
 
 ```bash
 cd client && npm test
 ```
 
-Uses **Vitest** and **React Testing Library** (8 tests).
-
 ---
 
-## Accessibility
+## Configuration
 
-PNG snapshots of accessibility checks for several main screens are in **`accessibility_reports/`**.
+API variables: **`api/.env.example`**. Optional Spoonacular key enables external recipe ideas on the Search page.
