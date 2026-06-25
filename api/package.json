@@ -11,6 +11,7 @@
     "db:migrate": "prisma migrate dev",
     "db:push": "prisma db push",
     "db:seed": "prisma db seed",
+    "seed:force-recipes": "SEED_FORCE_RECIPES=1 prisma db seed",
     "postinstall": "prisma generate"
   },
   "prisma": {

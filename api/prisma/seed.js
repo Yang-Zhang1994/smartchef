@@ -1,6 +1,7 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
+import { AMOUNTS, PANTRY_INGREDIENTS, RECIPES } from "./seed-recipes-data.js";
 
 const prisma = new PrismaClient();
 
@@ -18,110 +19,20 @@ const SEED_USER = {
   role: "user",
 };
 
-/** 63 pantry items (≥50). Each name is unique (`Ingredient.name` is `@unique`). */
-const INGREDIENT_NAMES = [
-  "Salt",
-  "Black pepper",
-  "Olive oil",
-  "Butter",
-  "Garlic",
-  "Yellow onion",
-  "Shallot",
-  "Ginger",
-  "Tomato",
-  "Carrot",
-  "Celery",
-  "Bell pepper",
-  "Mushroom",
-  "Spinach",
-  "Kale",
-  "Broccoli",
-  "Zucchini",
-  "Potato",
-  "Sweet potato",
-  "Corn kernels",
-  "Green peas",
-  "Green beans",
-  "Chickpeas",
-  "Black beans",
-  "Red lentils",
-  "Rice",
-  "Pasta",
-  "Quinoa",
-  "All-purpose flour",
-  "Granulated sugar",
-  "Brown sugar",
-  "Baking powder",
-  "Eggs",
-  "Milk",
-  "Heavy cream",
-  "Plain yogurt",
-  "Cheddar cheese",
-  "Parmesan cheese",
-  "Chicken breast",
-  "Ground beef",
-  "Bacon",
-  "Tofu",
-  "Shrimp",
-  "Salmon fillet",
-  "Lemon",
-  "Lime",
-  "Fresh parsley",
-  "Fresh cilantro",
-  "Fresh basil",
-  "Dried oregano",
-  "Dried thyme",
-  "Bay leaf",
-  "Paprika",
-  "Ground cumin",
-  "Cinnamon",
-  "Soy sauce",
-  "Worcestershire sauce",
-  "Honey",
-  "Apple cider vinegar",
-  "Vegetable stock",
-  "Coconut milk",
-  "Sesame oil",
-  "Hot sauce",
-];
-
-const AMOUNTS = ["1 tsp", "1 tbsp", "1/2 cup", "1 cup", "2 cloves", "200 g", "1 pinch", "3 tbsp"];
-
-/** Real-style dish names (30). Idempotent seed skips titles that already exist. */
-const RECIPE_TITLES = [
-  "Classic Margherita Pizza",
-  "Chicken Tikka Masala",
-  "Beef Tacos with Fresh Salsa",
-  "Greek Salad with Feta",
-  "Tomato Basil Soup",
-  "Garlic Butter Shrimp",
-  "Vegetable Stir-Fry",
-  "Creamy Mushroom Risotto",
-  "Baked Salmon with Lemon",
-  "Spaghetti Carbonara",
-  "Thai Green Curry with Vegetables",
-  "French Onion Soup",
-  "Huevos Rancheros",
-  "Caprese Salad",
-  "Beef and Broccoli",
-  "Homestyle Chicken Noodle Soup",
-  "Ratatouille",
-  "Crispy Fish Tacos",
-  "Spinach and Ricotta Lasagna",
-  "Pork Chops with Apple Pan Sauce",
-  "Minestrone",
-  "Shrimp Pad Thai",
-  "Shepherd's Pie",
-  "Falafel Rice Bowls",
-  "Chicken Caesar Wrap",
-  "Stuffed Bell Peppers",
-  "Miso-Glazed Eggplant",
-  "Korean Bibimbap Bowl",
-  "New England Clam Chowder",
-  "Grilled Chicken Banh Mi",
-];
+function validateRecipeData() {
+  const pantry = new Set(PANTRY_INGREDIENTS);
+  for (const recipe of RECIPES) {
+    for (const name of recipe.ingredients) {
+      if (!pantry.has(name)) {
+        throw new Error(`Recipe "${recipe.title}" references unknown ingredient: ${name}`);
+      }
+    }
+  }
+}
 
 async function main() {
+  validateRecipeData();
+
   const admin = await prisma.user.upsert({
     where: { email: SEED_ADMIN.email },
     update: {},
@@ -145,73 +56,63 @@ async function main() {
   });
 
   await prisma.ingredient.createMany({
-    data: INGREDIENT_NAMES.map((name) => ({ name })),
+    data: PANTRY_INGREDIENTS.map((name) => ({ name })),
     skipDuplicates: true,
   });
 
+  const forceRecipes = process.env.SEED_FORCE_RECIPES === "1";
+  if (forceRecipes) {
+    const deleted = await prisma.recipe.deleteMany();
+    console.log(`SEED_FORCE_RECIPES: removed ${deleted.count} recipes (ingredients kept).`);
+  }
+
   const existingTitles = await prisma.recipe.findMany({
-    where: { title: { in: RECIPE_TITLES } },
+    where: { title: { in: RECIPES.map((r) => r.title) } },
     select: { title: true },
   });
   const seenTitles = new Set(existingTitles.map((r) => r.title));
-  const allBulkRecipesPresent = RECIPE_TITLES.every((t) => seenTitles.has(t));
+  const allPresent = RECIPES.every((r) => seenTitles.has(r.title));
 
-  const ingredients = await prisma.ingredient.findMany({ orderBy: { id: "asc" } });
-  if (ingredients.length < 3) {
-    throw new Error("Need at least 3 ingredients before creating recipes.");
-  }
+  const byName = new Map(
+    (await prisma.ingredient.findMany()).map((ing) => [ing.name, ing])
+  );
 
-  if (allBulkRecipesPresent) {
+  if (allPresent && !forceRecipes) {
     const ingCount = await prisma.ingredient.count();
     const recCount = await prisma.recipe.count();
-    console.log(`Seed skip: bulk data already present (${ingCount} ingredients, ${recCount} recipes).`);
+    console.log(`Seed skip: catalog already present (${ingCount} ingredients, ${recCount} recipes).`);
+    console.log("To rebuild recipes with updated ingredient links, run: SEED_FORCE_RECIPES=1 npm run db:seed");
     printLogins();
     return;
   }
 
-  const n = ingredients.length;
+  let created = 0;
+  for (let i = 0; i < RECIPES.length; i += 1) {
+    const { title, ingredients: names, instructions } = RECIPES[i];
+    if (seenTitles.has(title)) continue;
 
-  await prisma.$transaction(async (tx) => {
-    for (let i = 0; i < RECIPE_TITLES.length; i += 1) {
-      const title = RECIPE_TITLES[i];
-      if (seenTitles.has(title)) continue;
+    const authorId = i % 2 === 0 ? cook.id : admin.id;
+    const uniqueNames = [...new Set(names)];
 
-      const idx = i + 1;
-      const authorId = idx % 2 === 1 ? cook.id : admin.id;
-      const a = ingredients[(idx * 3) % n];
-      const b = ingredients[(idx * 3 + 5) % n];
-      const c = ingredients[(idx * 3 + 11) % n];
-      const d = ingredients[(idx * 3 + 17) % n];
-      const picks =
-        a.id === b.id || a.id === c.id || b.id === c.id
-          ? [ingredients[idx % n], ingredients[(idx + 1) % n], ingredients[(idx + 2) % n]]
-          : [a, b, c];
-      const fourth = picks.every((p) => p.id !== d.id) ? d : ingredients[(idx * 7 + 19) % n];
-      const lineUp = [...new Map([...picks, fourth].map((x) => [x.id, x])).values()].slice(0, 4);
-
-      await tx.recipe.create({
-        data: {
-          title,
-          instructions: [
-            `${title}: prep ${lineUp.map((x) => x.name).join(", ")}.`,
-            "Cook over medium heat until flavors come together; stir often where needed.",
-            "Finish with salt and pepper, a squeeze of citrus if it fits, and serve hot.",
-          ].join("\n"),
-          authorId,
-          ingredients: {
-            create: lineUp.map((ing, j) => ({
-              ingredientId: ing.id,
-              amount: AMOUNTS[j % AMOUNTS.length],
-            })),
-          },
+    await prisma.recipe.create({
+      data: {
+        title,
+        instructions,
+        authorId,
+        ingredients: {
+          create: uniqueNames.map((name, j) => ({
+            ingredientId: byName.get(name).id,
+            amount: AMOUNTS[j % AMOUNTS.length],
+          })),
         },
-      });
-    }
-  });
+      },
+    });
+    created += 1;
+  }
 
   const ingCount = await prisma.ingredient.count();
   const recCount = await prisma.recipe.count();
-  console.log(`Seed done: users (admin + cook), ${ingCount} ingredients, ${recCount} recipes.`);
+  console.log(`Seed done: users (admin + cook), ${ingCount} ingredients, ${recCount} recipes (${created} new).`);
   printLogins();
 }
 
