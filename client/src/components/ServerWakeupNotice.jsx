@@ -67,7 +67,11 @@ export default function ServerWakeupNotice() {
       <aside className="server-status server-status--error" role="alert">
         <div>
           <strong>The demo server is taking longer than expected.</strong>
-          <span> Free-tier hosting may need another minute after inactivity.</span>
+          <span>
+            {" "}
+            Free-tier hosting sleeps after inactivity. Please wait about 1 minute, then click Try
+            again.
+          </span>
         </div>
         <button type="button" className="btn btn-secondary" onClick={checkServer}>
           Try again
@@ -83,8 +87,8 @@ export default function ServerWakeupNotice() {
         <strong>Starting the demo server…</strong>
         <span>
           {" "}
-          Free-tier hosting may take up to 60 seconds after inactivity. Recipe data loads after the
-          API wakes.
+          Please wait about 1 minute. Free-tier hosting sleeps after inactivity, so the first visit
+          must wake the API before recipe data can load.
         </span>
       </div>
     </aside>

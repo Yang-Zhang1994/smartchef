@@ -12,10 +12,11 @@ SmartChef is a full-stack recipe web app: browse and search community recipes, *
 | **API** | https://smartchef-api-cf1g.onrender.com |
 
 > [!NOTE]
-> **The first visit may take 30–60 seconds.** The free-tier Render API sleeps after
-> inactivity. SmartChef shows a startup banner and retries `/api/ping` automatically.
-> On **Recipes**, if loading lasts more than a second you will also see a wake-up note.
-> If startup takes longer, use **Try again**.
+> **Please wait about 1 minute on the first visit.** The free-tier Render API sleeps after
+> inactivity, so the first request must wake the server and reconnect to the database.
+> SmartChef shows a startup banner and retries `/api/ping` automatically. On **Recipes** /
+> **Search**, a wake-up note also appears under the loading spinner. If it still fails, use
+> **Try again**.
 
 Hosted on **Vercel** (client) and **Render** (API + PostgreSQL).
 

@@ -70,12 +70,7 @@ export default function RecipesListPage() {
   }, [load]);
 
   useEffect(() => {
-    if (!loading) {
-      setSlowLoad(false);
-      return undefined;
-    }
-    const timer = window.setTimeout(() => setSlowLoad(true), 1200);
-    return () => window.clearTimeout(timer);
+    setSlowLoad(loading);
   }, [loading]);
 
   function canDeleteRecipe(r) {
@@ -148,8 +143,9 @@ export default function RecipesListPage() {
           <p>Loading recipes…</p>
           {slowLoad ? (
             <p className="page-lead" role="status">
-              The free-tier demo API may take up to 60 seconds to wake after inactivity. Please wait—
-              this page will update when the database responds.
+              Please wait about 1 minute. The free-tier demo API sleeps after inactivity, so the
+              first request must wake the server and reconnect to the database. This page will
+              update automatically when recipes load.
             </p>
           ) : null}
         </div>

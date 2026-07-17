@@ -54,12 +54,7 @@ export default function SearchPage() {
   }, [loadCatalog]);
 
   useEffect(() => {
-    if (!catalogLoading) {
-      setCatalogSlow(false);
-      return undefined;
-    }
-    const timer = window.setTimeout(() => setCatalogSlow(true), 1200);
-    return () => window.clearTimeout(timer);
+    setCatalogSlow(catalogLoading);
   }, [catalogLoading]);
 
   const selectedList = useMemo(
@@ -169,7 +164,8 @@ export default function SearchPage() {
             <p>Loading ingredients…</p>
             {catalogSlow ? (
               <p className="page-lead" role="status">
-                The free-tier demo API may take up to 60 seconds to wake after inactivity.
+                Please wait about 1 minute. The free-tier demo API sleeps after inactivity, so the
+                first request must wake the server and reconnect to the database.
               </p>
             ) : null}
           </div>
