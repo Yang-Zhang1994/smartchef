@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiFetch } from "../api.js";
 
-const MAX_ATTEMPTS = 3;
-const REQUEST_TIMEOUT_MS = 20000;
-const RETRY_DELAY_MS = 1500;
-const NOTICE_DELAY_MS = 1000;
+const MAX_ATTEMPTS = 8;
+const REQUEST_TIMEOUT_MS = 15000;
+const RETRY_DELAY_MS = 2000;
+const NOTICE_DELAY_MS = 400;
 
 function wait(ms) {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -19,13 +19,16 @@ export default function ServerWakeupNotice() {
     const runId = runIdRef.current + 1;
     runIdRef.current = runId;
     setStatus("checking");
+    setShowNotice(true);
 
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
       try {
-        await apiFetch("/api/health", { signal: controller.signal });
+        // Prefer /api/ping — it is live on the current Render deploy.
+        // /api/health may be missing on older production builds.
+        await apiFetch("/api/ping", { signal: controller.signal });
         window.clearTimeout(timeout);
         if (runIdRef.current === runId) {
           setStatus("ready");
@@ -64,7 +67,7 @@ export default function ServerWakeupNotice() {
       <aside className="server-status server-status--error" role="alert">
         <div>
           <strong>The demo server is taking longer than expected.</strong>
-          <span> It uses free-tier hosting and may need another minute to reconnect.</span>
+          <span> Free-tier hosting may need another minute after inactivity.</span>
         </div>
         <button type="button" className="btn btn-secondary" onClick={checkServer}>
           Try again
@@ -80,8 +83,8 @@ export default function ServerWakeupNotice() {
         <strong>Starting the demo server…</strong>
         <span>
           {" "}
-          Free-tier hosting may take up to 60 seconds after inactivity. SmartChef will reconnect
-          automatically.
+          Free-tier hosting may take up to 60 seconds after inactivity. Recipe data loads after the
+          API wakes.
         </span>
       </div>
     </aside>

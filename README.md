@@ -13,9 +13,9 @@ SmartChef is a full-stack recipe web app: browse and search community recipes, *
 
 > [!NOTE]
 > **The first visit may take 30–60 seconds.** The free-tier Render API sleeps after
-> inactivity, and reconnecting to PostgreSQL can add delay. SmartChef displays the
-> startup status and retries its health check automatically; if startup takes longer,
-> use the **Try again** button.
+> inactivity. SmartChef shows a startup banner and retries `/api/ping` automatically.
+> On **Recipes**, if loading lasts more than a second you will also see a wake-up note.
+> If startup takes longer, use **Try again**.
 
 Hosted on **Vercel** (client) and **Render** (API + PostgreSQL).
 

@@ -19,6 +19,7 @@ export default function RecipesListPage() {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [slowLoad, setSlowLoad] = useState(false);
   const [limit] = useState(20);
   const [offset, setOffset] = useState(0);
   const [deletingId, setDeletingId] = useState(null);
@@ -67,6 +68,15 @@ export default function RecipesListPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    if (!loading) {
+      setSlowLoad(false);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => setSlowLoad(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, [loading]);
 
   function canDeleteRecipe(r) {
     if (!user) return false;
@@ -136,6 +146,12 @@ export default function RecipesListPage() {
         <div className="state-block card">
           <div className="spinner" aria-hidden />
           <p>Loading recipes…</p>
+          {slowLoad ? (
+            <p className="page-lead" role="status">
+              The free-tier demo API may take up to 60 seconds to wake after inactivity. Please wait—
+              this page will update when the database responds.
+            </p>
+          ) : null}
         </div>
       </div>
     );

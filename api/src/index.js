@@ -26,7 +26,7 @@ const pingHandler = (_req, res) => res.json({ pong: true });
 app.get("/ping", pingHandler);
 app.get("/api/ping", pingHandler);
 
-app.get("/api/health", async (_req, res) => {
+async function healthHandler(_req, res) {
   try {
     const recipes = await prisma.recipe.count();
     res.json({ ok: true, recipes });
@@ -34,7 +34,10 @@ app.get("/api/health", async (_req, res) => {
     console.error("health check failed", err);
     res.status(503).json({ ok: false, error: "Database unavailable" });
   }
-});
+}
+
+app.get("/health", healthHandler);
+app.get("/api/health", healthHandler);
 
 app.use(authRoutes);
 app.use("/api", authRoutes);

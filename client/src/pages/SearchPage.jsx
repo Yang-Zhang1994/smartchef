@@ -17,6 +17,7 @@ export default function SearchPage() {
   const [catalog, setCatalog] = useState([]);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [catalogError, setCatalogError] = useState(null);
+  const [catalogSlow, setCatalogSlow] = useState(false);
   const [selected, setSelected] = useState(() => new Set());
 
   const [localItems, setLocalItems] = useState([]);
@@ -51,6 +52,15 @@ export default function SearchPage() {
   useEffect(() => {
     loadCatalog();
   }, [loadCatalog]);
+
+  useEffect(() => {
+    if (!catalogLoading) {
+      setCatalogSlow(false);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => setCatalogSlow(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, [catalogLoading]);
 
   const selectedList = useMemo(
     () => catalog.filter((ing) => selected.has(ing.id)),
@@ -157,6 +167,11 @@ export default function SearchPage() {
           <div className="state-block">
             <div className="spinner" aria-hidden />
             <p>Loading ingredients…</p>
+            {catalogSlow ? (
+              <p className="page-lead" role="status">
+                The free-tier demo API may take up to 60 seconds to wake after inactivity.
+              </p>
+            ) : null}
           </div>
         ) : null}
         {catalogError ? (
