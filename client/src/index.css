@@ -165,6 +165,50 @@ a:hover {
   padding-left: max(1.25rem, env(safe-area-inset-left));
 }
 
+.server-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(calc(100% - 2.5rem), 52rem);
+  margin: 1rem auto 0;
+  padding: 0.75rem 0.9rem;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border-color));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.server-status--error {
+  justify-content: space-between;
+  background: color-mix(in srgb, var(--danger) 8%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border-color));
+}
+
+.server-status__indicator {
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: server-status-spin 0.9s linear infinite;
+}
+
+@keyframes server-status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 639px) {
+  .server-status,
+  .server-status--error {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 @media (min-width: 640px) {
   .layout-main {
     padding-left: max(1.5rem, env(safe-area-inset-left));

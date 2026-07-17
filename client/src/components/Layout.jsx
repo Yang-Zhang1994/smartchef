@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import DocumentTitle from "./DocumentTitle.jsx";
+import ServerWakeupNotice from "./ServerWakeupNotice.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 const linkStyle = ({ isActive }) => ({
@@ -74,6 +75,7 @@ export default function Layout({ children }) {
           )}
         </nav>
       </header>
+      <ServerWakeupNotice />
       <main id="main-content" className="layout-main" tabIndex={-1}>
         {children}
       </main>

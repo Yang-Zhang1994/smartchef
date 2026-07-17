@@ -11,7 +11,13 @@ SmartChef is a full-stack recipe web app: browse and search community recipes, *
 | **Website** | https://final-project-kangaroo.vercel.app |
 | **API** | https://smartchef-api-cf1g.onrender.com |
 
-Hosted on **Vercel** (client) and **Render** (API + PostgreSQL). The free tier may **sleep when idle**—the first visit after a while can take ~30–60s to wake up.
+> [!NOTE]
+> **The first visit may take 30–60 seconds.** The free-tier Render API sleeps after
+> inactivity, and reconnecting to PostgreSQL can add delay. SmartChef displays the
+> startup status and retries its health check automatically; if startup takes longer,
+> use the **Try again** button.
+
+Hosted on **Vercel** (client) and **Render** (API + PostgreSQL).
 
 **Try it:** open **Search**, pick a few pantry items (e.g. Garlic + Soy sauce), and browse matching recipes. Sample data includes **72 ingredients** and **51 recipes** grouped by cuisine so common combinations return results.
 
