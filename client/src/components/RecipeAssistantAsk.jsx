@@ -2,6 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { askRecipeAssistant } from "../api.js";
 
+const TOOL_LABELS = {
+  search_recipes_by_text: "Searched recipes by text",
+  match_recipes_by_ingredients: "Matched recipes by pantry ingredients",
+};
+
 /**
  * Natural-language pantry / dish questions via LLM tool calling
  * (search_recipes_by_text + match_recipes_by_ingredients).
@@ -32,17 +37,23 @@ export default function RecipeAssistantAsk() {
     }
   }
 
+  const toolSummary =
+    Array.isArray(result?.toolCalls) && result.toolCalls.length > 0
+      ? result.toolCalls.map((t) => TOOL_LABELS[t.name] || t.name)
+      : [];
+
   return (
     <section className="card card--section">
       <h2 className="section-heading">Ask SmartChef (LLM + tools)</h2>
       <p className="page-lead page-lead--flush">
-        Ask in plain language (e.g. &quot;egg and rice&quot; or &quot;pasta dishes&quot;). The model may call
-        catalog tools; answers cite recipes from this app&apos;s database.
+        Ask in plain language (e.g. &quot;egg and rice&quot; or &quot;pasta dishes&quot;). Answers cite
+        recipes from this app&apos;s database—open a link below for full steps.
       </p>
-      <form onSubmit={onSubmit} className="stack-form">
-        <label className="field">
-          <span className="field__label">Your question</span>
+      <form onSubmit={onSubmit} className="assistant-ask-form">
+        <div className="form-group">
+          <label htmlFor="assistant-question">Your question</label>
           <input
+            id="assistant-question"
             type="text"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
@@ -50,7 +61,7 @@ export default function RecipeAssistantAsk() {
             disabled={loading}
             autoComplete="off"
           />
-        </label>
+        </div>
         <div className="cta-row">
           <button type="submit" className="btn" disabled={loading}>
             {loading ? "Thinking…" : "Ask"}
@@ -65,12 +76,26 @@ export default function RecipeAssistantAsk() {
       {result ? (
         <div className="assistant-result">
           <p>{result.answer}</p>
-          {result.mode ? (
+          <p className="text-muted assistant-result__hint">
+            Want more detail? Open a recipe below, or type another question above and
+            Ask again.
+          </p>
+          {toolSummary.length > 0 ? (
+            <details className="assistant-tools">
+              <summary>How this answer was grounded</summary>
+              <p className="text-muted">
+                The model called catalog tools (not free invention). Mode:{" "}
+                <code className="code-inline">{result.mode || "—"}</code>
+              </p>
+              <ul>
+                {toolSummary.map((label) => (
+                  <li key={label}>{label}</li>
+                ))}
+              </ul>
+            </details>
+          ) : result.mode ? (
             <p className="text-muted">
               Mode: <code className="code-inline">{result.mode}</code>
-              {Array.isArray(result.toolCalls) && result.toolCalls.length > 0
-                ? ` · tools: ${result.toolCalls.map((t) => t.name).join(", ")}`
-                : null}
             </p>
           ) : null}
           {Array.isArray(result.sources) && result.sources.length > 0 ? (
