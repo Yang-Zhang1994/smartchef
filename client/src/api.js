@@ -152,3 +152,11 @@ export function spoonacularNutritionHint(title) {
   const params = new URLSearchParams({ title });
   return apiFetch(`/api/external/spoonacular/nutrition-hint?${params}`);
 }
+
+/** LLM tool-calling recipe assistant (OpenAI or mock mode on the API). */
+export function askRecipeAssistant(message) {
+  return apiFetch("/api/assistant/ask", {
+    method: "POST",
+    body: JSON.stringify({ message }),
+  });
+}

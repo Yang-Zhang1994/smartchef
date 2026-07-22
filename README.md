@@ -37,6 +37,7 @@ Deployment and database maintenance notes: **[docs/deployment.md](docs/deploymen
 - Recipe list with debounced search, author filter, and pagination  
 - Recipe detail, create, edit, and delete (own recipes only)  
 - **Ingredient search** — returns recipes that contain **all** selected items (AND match), with optional Spoonacular suggestions  
+- **Ask SmartChef** — natural-language questions via LLM tool calling (`search_recipes_by_text`, `match_recipes_by_ingredients`); mock mode works without an API key  
 - Light / dark theme (persisted locally; respects system preference on first visit)  
 - **Admin:** manage the shared ingredient catalog  
 
@@ -49,8 +50,9 @@ Deployment and database maintenance notes: **[docs/deployment.md](docs/deploymen
 | **Frontend** | React 19, React Router 7, Vite 6 |
 | **Backend** | Node.js, Express, Prisma ORM, PostgreSQL |
 | **Auth** | bcrypt, JWT in HTTP-only cookie, CORS with credentials |
-| **Testing** | Vitest, React Testing Library (8 tests) |
+| **Testing** | Vitest (API tool-calling + client RTL) |
 | **Hosting** | Vercel, Render |
+| **Product AI** | OpenAI Chat Completions tool calling (optional); `ASSISTANT_MODE=mock` offline loop |
 
 ---
 

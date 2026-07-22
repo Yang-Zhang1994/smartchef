@@ -8,6 +8,7 @@ import recipeRoutes from "./routes/recipes.js";
 import ingredientRoutes from "./routes/ingredients.js";
 import adminRoutes from "./routes/admin.js";
 import spoonacularRoutes from "./routes/spoonacular.js";
+import assistantRoutes from "./routes/assistant.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 4000;
@@ -45,6 +46,7 @@ app.use("/api/recipes", recipeRoutes);
 app.use("/api/ingredients", ingredientRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/external/spoonacular", spoonacularRoutes);
+app.use("/api/assistant", assistantRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

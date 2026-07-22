@@ -6,6 +6,7 @@ import {
   spoonacularByIngredients,
   spoonacularRecipeSummary,
 } from "../api.js";
+import RecipeAssistantAsk from "../components/RecipeAssistantAsk.jsx";
 
 function formatNutrient(n) {
   if (!n || n.amount == null) return "—";
@@ -210,6 +211,8 @@ export default function SearchPage() {
           </button>
         </div>
       </section>
+
+      <RecipeAssistantAsk />
 
       <section className="card card--section">
         <h2 className="section-heading">SmartChef matches</h2>
