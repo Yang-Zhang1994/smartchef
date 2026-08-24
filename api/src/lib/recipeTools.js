@@ -3,6 +3,9 @@
  * Deps are injectable so Vitest can cover tool args / empty results without a live DB or OpenAI key.
  */
 
+import { searchFaq, searchProductDocs } from "./contentCorpus.js";
+import { findSimilarRecipes } from "./recommendations.js";
+
 export const RECIPE_TOOL_DEFINITIONS = [
   {
     type: "function",
@@ -53,6 +56,54 @@ export const RECIPE_TOOL_DEFINITIONS = [
       },
     },
   },
+  {
+    type: "function",
+    function: {
+      name: "search_faq",
+      description:
+        "Search SmartChef FAQ for product/how-to questions (accounts, assistant, privacy, search).",
+      parameters: {
+        type: "object",
+        properties: {
+          query: { type: "string", description: "FAQ search text" },
+          limit: { type: "integer", minimum: 1, maximum: 5 },
+        },
+        required: ["query"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "search_product_docs",
+      description:
+        "Search SmartChef product documentation chunks (overview, assistant guide, workflows).",
+      parameters: {
+        type: "object",
+        properties: {
+          query: { type: "string", description: "Documentation search text" },
+          limit: { type: "integer", minimum: 1, maximum: 5 },
+        },
+        required: ["query"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "recommend_similar_recipes",
+      description:
+        "Recommend catalog recipes similar to a given recipe id (shared ingredients).",
+      parameters: {
+        type: "object",
+        properties: {
+          recipeId: { type: "integer", description: "Base recipe id" },
+          limit: { type: "integer", minimum: 1, maximum: 10 },
+        },
+        required: ["recipeId"],
+      },
+    },
+  },
 ];
 
 export function parseToolArguments(raw) {
@@ -80,6 +131,9 @@ function clampLimit(raw, fallback = 5) {
  * @param {{
  *   searchRecipes: (q: string, limit: number) => Promise<object[]>,
  *   matchByIngredientNames: (names: string[], limit: number) => Promise<object>,
+ *   searchFaq?: (query: string, limit: number) => object[],
+ *   searchProductDocs?: (query: string, limit: number) => object[],
+ *   recommendSimilar?: (recipeId: number, limit: number) => Promise<object>,
  * }} deps
  */
 export async function executeRecipeTool(name, rawArgs, deps) {
@@ -107,12 +161,43 @@ export async function executeRecipeTool(name, rawArgs, deps) {
     return { ok: true, ...result };
   }
 
+  if (name === "search_faq") {
+    const query = typeof args.query === "string" ? args.query.trim() : "";
+    if (!query) return { ok: false, error: "query is required", faq: [] };
+    const limit = clampLimit(args.limit, 3);
+    const faq = deps.searchFaq ? deps.searchFaq(query, limit) : searchFaq(query, limit);
+    return { ok: true, query, faq };
+  }
+
+  if (name === "search_product_docs") {
+    const query = typeof args.query === "string" ? args.query.trim() : "";
+    if (!query) return { ok: false, error: "query is required", docs: [] };
+    const limit = clampLimit(args.limit, 3);
+    const docs = deps.searchProductDocs
+      ? deps.searchProductDocs(query, limit)
+      : searchProductDocs(query, limit);
+    return { ok: true, query, docs };
+  }
+
+  if (name === "recommend_similar_recipes") {
+    const recipeId = Number.parseInt(String(args.recipeId), 10);
+    if (!Number.isFinite(recipeId) || recipeId < 1) {
+      return { ok: false, error: "recipeId is required", recipes: [] };
+    }
+    const limit = clampLimit(args.limit, 5);
+    if (!deps.recommendSimilar) {
+      return { ok: false, error: "recommendSimilar not configured", recipes: [] };
+    }
+    const result = await deps.recommendSimilar(recipeId, limit);
+    return { ok: true, ...result };
+  }
+
   return { ok: false, error: `Unknown tool: ${name}` };
 }
 
 /** Prisma-backed deps used by the HTTP route. */
 export function createPrismaRecipeToolDeps(prisma) {
-  return {
+  const base = {
     async searchRecipes(query, limit) {
       return prisma.recipe.findMany({
         where: {
@@ -173,5 +258,12 @@ export function createPrismaRecipeToolDeps(prisma) {
         names,
       };
     },
+  };
+
+  return {
+    ...base,
+    searchFaq: (query, limit) => searchFaq(query, limit),
+    searchProductDocs: (query, limit) => searchProductDocs(query, limit),
+    recommendSimilar: (recipeId, limit) => findSimilarRecipes(prisma, recipeId, limit),
   };
 }

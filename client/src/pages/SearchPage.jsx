@@ -7,6 +7,9 @@ import {
   spoonacularRecipeSummary,
 } from "../api.js";
 import RecipeAssistantAsk from "../components/RecipeAssistantAsk.jsx";
+import SearchIntentPrompts from "../components/SearchIntentPrompts.jsx";
+import ProductDocChat from "../components/ProductDocChat.jsx";
+import { trackEvent } from "../lib/analytics.js";
 
 function formatNutrient(n) {
   if (!n || n.amount == null) return "—";
@@ -36,6 +39,7 @@ export default function SearchPage() {
 
   const [summaryById, setSummaryById] = useState({});
   const [summaryLoadingId, setSummaryLoadingId] = useState(null);
+  const [assistantSeed, setAssistantSeed] = useState("");
 
   const loadCatalog = useCallback(async () => {
     setCatalogLoading(true);
@@ -212,7 +216,14 @@ export default function SearchPage() {
         </div>
       </section>
 
-      <RecipeAssistantAsk />
+      <SearchIntentPrompts
+        onSelect={(msg, kind) => {
+          setAssistantSeed(msg);
+          trackEvent("intent_prompt_click", { kind });
+        }}
+      />
+      <RecipeAssistantAsk seedMessage={assistantSeed} />
+      <ProductDocChat />
 
       <section className="card card--section">
         <h2 className="section-heading">SmartChef matches</h2>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "faq-account",
+    "question": "Do I need an account to browse recipes?",
+    "answer": "You can browse and search recipes without signing in. Creating an account lets you add recipes and use admin tools when authorized.",
+    "tags": ["account", "login", "browse"]
+  },
+  {
+    "id": "faq-assistant",
+    "question": "How does the SmartChef AI assistant work?",
+    "answer": "The assistant uses OpenAI tool calling against SmartChef catalog APIs. It searches recipes by text or matches pantry ingredients—it does not invent recipes outside the database.",
+    "tags": ["assistant", "openai", "ai", "chatbot"]
+  },
+  {
+    "id": "faq-grounded",
+    "question": "Can the assistant make up recipes?",
+    "answer": "No. Answers must come from tool results (search_recipes_by_text, match_recipes_by_ingredients, FAQ, or product docs). If nothing matches, the assistant says so and suggests refining your query.",
+    "tags": ["assistant", "safety", "grounded"]
+  },
+  {
+    "id": "faq-spoonacular",
+    "question": "What is Spoonacular used for?",
+    "answer": "Spoonacular is an optional third-party API for global ingredient search and nutrition hints. SmartChef catalog results remain the source of truth for saved recipes.",
+    "tags": ["spoonacular", "api", "nutrition"]
+  },
+  {
+    "id": "faq-search",
+    "question": "How do ingredient search and AI search differ?",
+    "answer": "Ingredient search uses checkbox AND-match on the catalog. AI search on the Search page asks in plain language; the assistant picks tools to query the same catalog data.",
+    "tags": ["search", "ingredients", "ai"]
+  },
+  {
+    "id": "faq-privacy",
+    "question": "Are my assistant questions stored?",
+    "answer": "Assistant requests are processed per call for answering. Aggregate usage events (e.g., assistant opens) may be logged for product improvement; message text is not used as a training dataset.",
+    "tags": ["privacy", "assistant"]
+  }
+]

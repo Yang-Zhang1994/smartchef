@@ -5,12 +5,15 @@
 
 import { RECIPE_TOOL_DEFINITIONS, executeRecipeTool } from "./recipeTools.js";
 
-const SYSTEM_PROMPT = `You are SmartChef's cooking assistant.
-Answer only from tool results about recipes in this app's database.
-If tools return no recipes, say so clearly and suggest refining ingredients or search terms.
+const SYSTEM_PROMPT = `You are SmartChef's cooking and product assistant.
+Answer only from tool results: catalog recipes, FAQ entries, or product documentation chunks.
+For recipe questions use search_recipes_by_text or match_recipes_by_ingredients.
+For how-to/product questions use search_faq or search_product_docs.
+For "similar recipes" requests use recommend_similar_recipes when a recipe id is known.
+If tools return no data, say so clearly and suggest refining ingredients, search terms, or FAQ wording.
 Keep answers short. Cite recipe titles and ids from tool results.
-Never invent recipes that were not returned by tools.
-Do not ask follow-up questions (no "Would you like more details?"). Point users to the listed recipe titles instead.`;
+Never invent recipes, FAQ answers, or documentation that were not returned by tools.
+Do not ask follow-up questions. Point users to listed recipes or doc excerpts instead.`;
 
 /**
  * @param {{
@@ -145,6 +148,56 @@ export function createMockChat() {
       const pantryLike = /egg|rice|garlic|soy|chicken|tomato|onion|flour|milk/i.test(
         text
       );
+      const faqLike = /how do|how does|account|privacy|faq|assistant work|sign in|login/i.test(
+        text
+      );
+      const docLike = /workflow|documentation|deploy|openai|tool calling|grounded/i.test(
+        text
+      );
+      if (faqLike) {
+        return {
+          choices: [
+            {
+              message: {
+                role: "assistant",
+                content: null,
+                tool_calls: [
+                  {
+                    id: "call_mock_faq",
+                    type: "function",
+                    function: {
+                      name: "search_faq",
+                      arguments: JSON.stringify({ query: text.slice(0, 120), limit: 3 }),
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        };
+      }
+      if (docLike) {
+        return {
+          choices: [
+            {
+              message: {
+                role: "assistant",
+                content: null,
+                tool_calls: [
+                  {
+                    id: "call_mock_docs",
+                    type: "function",
+                    function: {
+                      name: "search_product_docs",
+                      arguments: JSON.stringify({ query: text.slice(0, 120), limit: 3 }),
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        };
+      }
       if (pantryLike) {
         const names = text
           .split(/[^a-zA-Z]+/)
@@ -209,6 +262,15 @@ export function createMockChat() {
           "Based on SmartChef data, try: " +
           recipes.map((r) => `${r.title} (#${r.id})`).join("; ") +
           ".";
+      } else if (Array.isArray(parsed.faq) && parsed.faq.length > 0) {
+        summary = parsed.faq.map((f) => `${f.question} — ${f.answer}`).join(" ");
+      } else if (Array.isArray(parsed.docs) && parsed.docs.length > 0) {
+        summary =
+          "From product docs (" +
+          parsed.docs[0].source +
+          "): " +
+          String(parsed.docs[0].excerpt).slice(0, 280) +
+          "…";
       } else if (parsed.error) {
         summary = `Could not search: ${parsed.error}`;
       }

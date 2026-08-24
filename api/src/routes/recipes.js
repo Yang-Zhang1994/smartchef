@@ -4,6 +4,7 @@ import { asyncHandler } from "../lib/asyncHandler.js";
 import { requireAuth } from "../middleware/auth.js";
 import { requireRecipeOwnerOrAdmin } from "../middleware/recipeAccess.js";
 import { parsePositiveIntList } from "../lib/queryIds.js";
+import { findSimilarRecipes } from "../lib/recommendations.js";
 import {
   validateRecipeCreate,
   validateRecipeIngredientLines,
@@ -119,6 +120,23 @@ router.get("/match", asyncHandler(async (req, res) => {
     offset,
     ingredientIds: ids,
   });
+}));
+
+router.get("/:id/similar", asyncHandler(async (req, res) => {
+  const id = Number.parseInt(String(req.params.id), 10);
+  if (!Number.isFinite(id) || id < 1) {
+    return res.status(400).json({ error: "Invalid recipe id" });
+  }
+  const limit = Math.min(
+    10,
+    Math.max(1, Number.parseInt(String(req.query.limit ?? "5"), 10) || 5)
+  );
+  const result = await findSimilarRecipes(prisma, id, limit);
+  if (result.recipes.length === 0) {
+    const exists = await prisma.recipe.count({ where: { id } });
+    if (!exists) return res.status(404).json({ error: "Recipe not found" });
+  }
+  return res.json(result);
 }));
 
 router.get("/:id", asyncHandler(async (req, res) => {

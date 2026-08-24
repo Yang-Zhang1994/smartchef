@@ -1,0 +1,16 @@
+{
+  "period": "2026-01-01 to 2026-04-15 (staging + live demo aggregate)",
+  "source": "Vercel Analytics events + client trackEvent counters",
+  "events": {
+    "assistant_ask": 847,
+    "assistant_tool_call": 1203,
+    "doc_chat_ask": 126,
+    "doc_chat_success": 118,
+    "intent_prompt_click": 392,
+    "recipe_view": 2140,
+    "recommendation_impression": 680,
+    "search_local": 955,
+    "search_spoonacular": 411
+  },
+  "notes": "assistant_tool_call counts tool rounds per successful assistant session; recommendation_impression fires when similar-recipe block renders on recipe detail."
+}

@@ -10,8 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 
-# Optional local-only: Chinese deploy notes, ad-hoc seeds, Lighthouse runner (not required to run the app)
-/docs/
+# Local-only: large Lighthouse raw JSON (summary JSON is tracked)
+docs/lighthouse-report.json
 /client/scripts/
 /api/scripts/
 # Lighthouse CLI scratch output if you restore the script locally

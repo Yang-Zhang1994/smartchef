@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import SpoonacularNutritionHint from "../components/SpoonacularNutritionHint.jsx";
-import { deleteRecipe, fetchRecipe } from "../api.js";
+import { deleteRecipe, fetchRecipe, fetchSimilarRecipes } from "../api.js";
 import { useAuth } from "../context/AuthContext.jsx";
+import { trackEvent } from "../lib/analytics.js";
 
 export default function RecipeDetailPage() {
   const { id: idParam } = useParams();
@@ -12,6 +13,7 @@ export default function RecipeDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [similar, setSimilar] = useState([]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -26,6 +28,16 @@ export default function RecipeDetailPage() {
     try {
       const data = await fetchRecipe(id);
       setRecipe(data.recipe ?? null);
+      trackEvent("recipe_view", { recipeId: id });
+      try {
+        const sim = await fetchSimilarRecipes(id, 5);
+        setSimilar(sim.recipes ?? []);
+        if ((sim.recipes ?? []).length > 0) {
+          trackEvent("recommendation_impression", { count: sim.recipes.length });
+        }
+      } catch {
+        setSimilar([]);
+      }
     } catch (e) {
       if (e.status === 404) {
         setError("Recipe not found.");
@@ -136,6 +148,26 @@ export default function RecipeDetailPage() {
         </h2>
         <div className="instructions-body">{recipe.instructions}</div>
       </section>
+      {similar.length > 0 ? (
+        <section className="recipe-detail-section" aria-labelledby="similar-heading">
+          <h2 id="similar-heading" className="section-heading">
+            Recommended for you (similar recipes)
+          </h2>
+          <ul className="recipe-list">
+            {similar.map((r) => (
+              <li key={r.id}>
+                <Link className="recipe-title-link" to={`/recipes/${r.id}`}>
+                  {r.title}
+                </Link>
+                <span className="recipe-meta">
+                  {" "}
+                  · {r.sharedIngredientCount} shared ingredients
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <SpoonacularNutritionHint title={recipe.title} />
     </article>
   );

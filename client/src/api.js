@@ -160,3 +160,8 @@ export function askRecipeAssistant(message) {
     body: JSON.stringify({ message }),
   });
 }
+
+export function fetchSimilarRecipes(recipeId, limit = 5) {
+  const params = new URLSearchParams({ limit: String(limit) });
+  return apiFetch(`/api/recipes/${encodeURIComponent(String(recipeId))}/similar?${params}`);
+}

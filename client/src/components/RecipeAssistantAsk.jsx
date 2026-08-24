@@ -1,21 +1,29 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { askRecipeAssistant } from "../api.js";
+import { trackEvent } from "../lib/analytics.js";
 
 const TOOL_LABELS = {
-  search_recipes_by_text: "Searched recipes by text",
-  match_recipes_by_ingredients: "Matched recipes by pantry ingredients",
+  search_recipes_by_text: "AI search by dish keyword",
+  match_recipes_by_ingredients: "AI search by pantry ingredients",
+  search_faq: "FAQ chatbot lookup",
+  search_product_docs: "Product documentation search",
+  recommend_similar_recipes: "Personalized similar recipes",
 };
 
 /**
  * Natural-language pantry / dish questions via LLM tool calling
  * (search_recipes_by_text + match_recipes_by_ingredients).
  */
-export default function RecipeAssistantAsk() {
+export default function RecipeAssistantAsk({ seedMessage = "" }) {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
+
+  useEffect(() => {
+    if (seedMessage) setMessage(seedMessage);
+  }, [seedMessage]);
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -26,9 +34,14 @@ export default function RecipeAssistantAsk() {
     }
     setLoading(true);
     setError(null);
+    trackEvent("assistant_ask", { length: text.length });
     try {
       const data = await askRecipeAssistant(text);
       setResult(data);
+      trackEvent("assistant_tool_call", {
+        count: Array.isArray(data.toolCalls) ? data.toolCalls.length : 0,
+        mode: data.mode || "unknown",
+      });
     } catch (err) {
       setResult(null);
       setError(err.message || "Assistant request failed");

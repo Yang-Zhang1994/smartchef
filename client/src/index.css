@@ -958,6 +958,26 @@ textarea:focus-visible {
   padding-left: 1.25rem;
 }
 
+.intent-prompts {
+  margin: 1rem 0 0.5rem;
+}
+
+.intent-prompts__lead {
+  margin-bottom: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.intent-prompts__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.intent-prompts__chip {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.65rem;
+}
+
 @media (pointer: coarse) {
   .btn {
     min-height: 2.75rem;
