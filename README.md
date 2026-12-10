@@ -38,6 +38,7 @@ Deployment and database maintenance notes: **[docs/deployment.md](docs/deploymen
 - Recipe detail, create, edit, and delete (own recipes only)  
 - **Ingredient search** — returns recipes that contain **all** selected items (AND match), with optional Spoonacular suggestions  
 - **Ask SmartChef** — natural-language questions via LLM tool calling (`search_recipes_by_text`, `match_recipes_by_ingredients`); mock mode works without an API key  
+- **Add a recipe from a photo or PDF** (signed in) — the AI extracts title, ingredients and steps into an editable card; you fix anything and save. Falls back from the model to a rule-based parser (PDF) or OCR (photo), then to manual entry, so an upload never dead-ends. Measured by an eval suite, traced with OpenTelemetry — see [Recipe capture](#recipe-capture)  
 - Light / dark theme (persisted locally; respects system preference on first visit)  
 - **Admin:** manage the shared ingredient catalog  
 
@@ -50,9 +51,30 @@ Deployment and database maintenance notes: **[docs/deployment.md](docs/deploymen
 | **Frontend** | React 19, React Router 7, Vite 6 |
 | **Backend** | Node.js, Express, Prisma ORM, PostgreSQL |
 | **Auth** | bcrypt, JWT in HTTP-only cookie, CORS with credentials |
-| **Testing** | Vitest (API tool-calling + client RTL) |
+| **Testing** | Vitest (API tool-calling, capture pipeline, routes + client RTL); capture eval suite; GitHub Actions CI |
 | **Hosting** | Vercel, Render |
 | **Product AI** | OpenAI Chat Completions tool calling (optional); `ASSISTANT_MODE=mock` offline loop |
+
+---
+
+## Recipe capture
+
+`POST /api/capture/extract` turns a photo or PDF into a draft. Nothing is saved until you press **Save recipe**.
+
+| Piece | Where |
+|---|---|
+| Pipeline (detect → PDF text / vision LLM → parser / OCR → catalog match) | `api/src/lib/capture/` |
+| Upload + draft card (progress, edit, save) | `client/src/components/RecipeCapture.jsx` |
+| Eval: 40 synthetic PDFs and photos with known answers | `api/evals/capture/` → reports in `docs/evals/` |
+| Runbook and failure drill | `docs/ops/` |
+
+```bash
+cd api
+npm run eval:capture -- --mode parser --gate   # offline, runs in CI
+npm run eval:capture -- --mode live            # real model (needs OPENAI_API_KEY)
+```
+
+Tracing: set `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318`, run Jaeger (see the runbook), then `npm run dev`.
 
 ---
 
