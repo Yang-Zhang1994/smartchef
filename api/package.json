@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/index.js",
+    "dev": "node --import ./src/tracing-init.js --watch src/index.js",
     "start": "node start-production.mjs",
-    "start:dev": "node src/index.js",
+    "start:dev": "node --import ./src/tracing-init.js src/index.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "db:generate": "prisma generate",
@@ -20,7 +20,11 @@
     "seed": "node prisma/seed.js"
   },
   "dependencies": {
-    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.57.2",
+    "@opentelemetry/instrumentation-express": "^0.47.1",
+    "@opentelemetry/instrumentation-http": "^0.57.2",
+    "@opentelemetry/sdk-node": "^0.57.2",
     "@prisma/client": "^6.5.0",
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
@@ -28,11 +32,13 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
     "pdfjs-dist": "^4.10.38",
     "prisma": "^6.5.0",
     "tesseract.js": "^6.0.1"
   },
   "devDependencies": {
+    "supertest": "^7.1.4",
     "vitest": "^3.2.7"
   }
 }
