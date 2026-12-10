@@ -5,6 +5,7 @@
  */
 import { execSync } from "node:child_process";
 import { PrismaClient } from "@prisma/client";
+import { withProductionDefaults } from "./src/productionEnv.js";
 
 function ensureSslMode(url) {
   if (!url || url.includes("sslmode=")) return url;
@@ -37,7 +38,7 @@ async function main() {
   }
 
   console.log("==> starting API");
-  execSync("node src/index.js", { stdio: "inherit" });
+  execSync("node src/index.js", { stdio: "inherit", env: withProductionDefaults(process.env) });
 }
 
 main().catch((err) => {
