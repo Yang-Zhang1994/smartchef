@@ -3,6 +3,7 @@ import {
   executeRecipeTool,
   parseToolArguments,
   RECIPE_TOOL_DEFINITIONS,
+  toolsForRole,
 } from "./recipeTools.js";
 
 describe("parseToolArguments", () => {
@@ -75,5 +76,46 @@ describe("executeRecipeTool", () => {
     expect(ok.ok).toBe(true);
     expect(ok.recipes[0].title).toBe("Garlic Rice");
     expect(matchByIngredientNames).toHaveBeenCalledWith(["garlic", "rice"], 4);
+  });
+});
+
+describe("tool RBAC", () => {
+  const names = (role) => toolsForRole(role).map((t) => t.function.name);
+
+  it("hides login-only tools from guests and unknown roles", () => {
+    expect(names("guest")).not.toContain("list_my_recipes");
+    expect(names("superuser")).not.toContain("list_my_recipes");
+    expect(names("user")).toContain("list_my_recipes");
+    expect(names("admin")).toContain("list_my_recipes");
+    expect(names("guest")).toContain("search_recipes_by_text");
+  });
+
+  it("refuses a login-only tool for a guest even if the model calls it", async () => {
+    const listRecipesByAuthor = vi.fn();
+
+    const result = await executeRecipeTool(
+      "list_my_recipes",
+      { limit: 3 },
+      { listRecipesByAuthor },
+      { role: "guest", userId: null }
+    );
+
+    expect(result).toMatchObject({ ok: false, recipes: [] });
+    expect(result.error).toMatch(/Forbidden/);
+    expect(listRecipesByAuthor).not.toHaveBeenCalled();
+  });
+
+  it("scopes list_my_recipes to the session user, ignoring ids from the model", async () => {
+    const listRecipesByAuthor = vi.fn().mockResolvedValue([{ id: 4, title: "My Soup" }]);
+
+    const result = await executeRecipeTool(
+      "list_my_recipes",
+      '{"limit":2,"userId":999}',
+      { listRecipesByAuthor },
+      { role: "user", userId: 42 }
+    );
+
+    expect(result).toEqual({ ok: true, recipes: [{ id: 4, title: "My Soup" }] });
+    expect(listRecipesByAuthor).toHaveBeenCalledWith(42, 2);
   });
 });

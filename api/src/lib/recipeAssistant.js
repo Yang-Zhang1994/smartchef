@@ -3,13 +3,14 @@
  * `chat` is injectable (OpenAI HTTP client or a Vitest mock).
  */
 
-import { RECIPE_TOOL_DEFINITIONS, executeRecipeTool } from "./recipeTools.js";
+import { executeRecipeTool, normalizeRole, toolsForRole } from "./recipeTools.js";
 
 const SYSTEM_PROMPT = `You are SmartChef's cooking and product assistant.
 Answer only from tool results: catalog recipes, FAQ entries, or product documentation chunks.
 For recipe questions use search_recipes_by_text or match_recipes_by_ingredients.
 For how-to/product questions use search_faq or search_product_docs.
 For "similar recipes" requests use recommend_similar_recipes when a recipe id is known.
+For "my recipes" requests use list_my_recipes if it is available; if it is not, tell the user to log in.
 If tools return no data, say so clearly and suggest refining ingredients, search terms, or FAQ wording.
 Keep answers short. Cite recipe titles and ids from tool results.
 Never invent recipes, FAQ answers, or documentation that were not returned by tools.
@@ -20,10 +21,17 @@ Do not ask follow-up questions. Point users to listed recipes or doc excerpts in
  *   message: string,
  *   chat: (messages: object[], tools: object[]) => Promise<object>,
  *   toolDeps: object,
+ *   caller?: { role?: string, userId?: number | null },
  *   maxRounds?: number,
  * }} opts
  */
-export async function runRecipeAssistant({ message, chat, toolDeps, maxRounds = 3 }) {
+export async function runRecipeAssistant({
+  message,
+  chat,
+  toolDeps,
+  caller = {},
+  maxRounds = 3,
+}) {
   const trimmed = typeof message === "string" ? message.trim() : "";
   if (!trimmed) {
     const err = new Error("message is required");
@@ -38,9 +46,11 @@ export async function runRecipeAssistant({ message, chat, toolDeps, maxRounds = 
 
   const toolCallsLog = [];
   const sources = [];
+  const identity = { role: normalizeRole(caller.role), userId: caller.userId ?? null };
+  const tools = toolsForRole(identity.role);
 
   for (let round = 0; round < maxRounds; round += 1) {
-    const completion = await chat(messages, RECIPE_TOOL_DEFINITIONS);
+    const completion = await chat(messages, tools);
     const choice = completion?.choices?.[0]?.message;
     if (!choice) {
       const err = new Error("Empty model response");
@@ -66,7 +76,7 @@ export async function runRecipeAssistant({ message, chat, toolDeps, maxRounds = 
     for (const call of calls) {
       const name = call?.function?.name || "";
       const rawArgs = call?.function?.arguments;
-      const toolResult = await executeRecipeTool(name, rawArgs, toolDeps);
+      const toolResult = await executeRecipeTool(name, rawArgs, toolDeps, identity);
       toolCallsLog.push({
         id: call.id,
         name,
@@ -154,6 +164,28 @@ export function createMockChat() {
       const docLike = /workflow|documentation|deploy|openai|tool calling|grounded/i.test(
         text
       );
+      if (/\bmy recipes?\b/i.test(text)) {
+        return {
+          choices: [
+            {
+              message: {
+                role: "assistant",
+                content: null,
+                tool_calls: [
+                  {
+                    id: "call_mock_mine",
+                    type: "function",
+                    function: {
+                      name: "list_my_recipes",
+                      arguments: JSON.stringify({ limit: 5 }),
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        };
+      }
       if (faqLike) {
         return {
           choices: [

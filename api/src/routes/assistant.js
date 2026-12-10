@@ -7,6 +7,7 @@ import {
   runRecipeAssistant,
 } from "../lib/recipeAssistant.js";
 import { createPrismaRecipeToolDeps } from "../lib/recipeTools.js";
+import { resolveCaller } from "../middleware/auth.js";
 
 const router = Router();
 
@@ -59,11 +60,13 @@ router.post(
       throw e;
     }
 
+    const caller = await resolveCaller(req);
     try {
       const result = await runRecipeAssistant({
         message,
         chat: resolved.chat,
         toolDeps: createPrismaRecipeToolDeps(prisma),
+        caller,
       });
       return res.json({
         answer: result.answer,
@@ -75,6 +78,7 @@ router.post(
           recipeCount: Array.isArray(c.result?.recipes) ? c.result.recipes.length : 0,
         })),
         mode: resolved.mode,
+        role: caller.role,
       });
     } catch (e) {
       if (e.code === "BAD_REQUEST") {

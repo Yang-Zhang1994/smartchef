@@ -15,6 +15,20 @@ Use the Search page assistant for:
 3. For FAQ or docs, quote short excerpts from retrieved chunks.
 4. If tools return empty results, say so—do not fabricate recipes.
 
+## Tool permissions (RBAC)
+
+The caller's role comes from the login cookie, never from model arguments.
+
+| Tool | Guest | User | Admin |
+|---|---|---|---|
+| search_recipes_by_text, match_recipes_by_ingredients, recommend_similar_recipes | yes | yes | yes |
+| search_faq, search_product_docs | yes | yes | yes |
+| list_my_recipes (own recipes only) | no | yes | yes |
+
+1. The model is only offered the tools its caller's role allows.
+2. If the model still calls a tool outside that role, the executor refuses it before touching the database.
+3. `list_my_recipes` always uses the session user id; a `userId` in the model's arguments is ignored.
+
 ## Prompt iteration (examples)
 
 | User intent | Tool chosen | Notes |

@@ -104,7 +104,43 @@ export const RECIPE_TOOL_DEFINITIONS = [
       },
     },
   },
+  {
+    type: "function",
+    function: {
+      name: "list_my_recipes",
+      description:
+        "List recipes authored by the signed-in user. Only available after login; the user is taken from the session.",
+      parameters: {
+        type: "object",
+        properties: {
+          limit: { type: "integer", minimum: 1, maximum: 10 },
+        },
+      },
+    },
+  },
 ];
+
+const EVERYONE = ["guest", "user", "admin"];
+
+/** Which roles may call each tool. Tools missing here are rejected as unknown. */
+export const TOOL_ROLES = {
+  search_recipes_by_text: EVERYONE,
+  match_recipes_by_ingredients: EVERYONE,
+  search_faq: EVERYONE,
+  search_product_docs: EVERYONE,
+  recommend_similar_recipes: EVERYONE,
+  list_my_recipes: ["user", "admin"],
+};
+
+export function normalizeRole(role) {
+  return role === "user" || role === "admin" ? role : "guest";
+}
+
+/** Tool definitions the model may see for this role. */
+export function toolsForRole(role) {
+  const r = normalizeRole(role);
+  return RECIPE_TOOL_DEFINITIONS.filter((t) => TOOL_ROLES[t.function.name]?.includes(r));
+}
 
 export function parseToolArguments(raw) {
   if (raw == null || raw === "") return {};
@@ -134,9 +170,20 @@ function clampLimit(raw, fallback = 5) {
  *   searchFaq?: (query: string, limit: number) => object[],
  *   searchProductDocs?: (query: string, limit: number) => object[],
  *   recommendSimilar?: (recipeId: number, limit: number) => Promise<object>,
+ *   listRecipesByAuthor?: (userId: number, limit: number) => Promise<object[]>,
  * }} deps
+ * @param {{ role?: string, userId?: number | null }} [caller] identity from the session, never from model arguments
  */
-export async function executeRecipeTool(name, rawArgs, deps) {
+export async function executeRecipeTool(name, rawArgs, deps, caller = {}) {
+  const allowedRoles = TOOL_ROLES[name];
+  if (!allowedRoles) {
+    return { ok: false, error: `Unknown tool: ${name}` };
+  }
+  const role = normalizeRole(caller.role);
+  if (!allowedRoles.includes(role)) {
+    return { ok: false, error: `Forbidden: ${name} requires login`, recipes: [] };
+  }
+
   const args = parseToolArguments(rawArgs);
 
   if (name === "search_recipes_by_text") {
@@ -190,6 +237,19 @@ export async function executeRecipeTool(name, rawArgs, deps) {
     }
     const result = await deps.recommendSimilar(recipeId, limit);
     return { ok: true, ...result };
+  }
+
+  if (name === "list_my_recipes") {
+    const userId = Number.parseInt(String(caller.userId), 10);
+    if (!Number.isFinite(userId) || userId < 1) {
+      return { ok: false, error: "Forbidden: list_my_recipes requires login", recipes: [] };
+    }
+    if (!deps.listRecipesByAuthor) {
+      return { ok: false, error: "listRecipesByAuthor not configured", recipes: [] };
+    }
+    const limit = clampLimit(args.limit, 5);
+    const recipes = await deps.listRecipesByAuthor(userId, limit);
+    return { ok: true, recipes };
   }
 
   return { ok: false, error: `Unknown tool: ${name}` };
@@ -262,6 +322,17 @@ export function createPrismaRecipeToolDeps(prisma) {
 
   return {
     ...base,
+    listRecipesByAuthor: (userId, limit) =>
+      prisma.recipe.findMany({
+        where: { authorId: userId },
+        take: limit,
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          title: true,
+          author: { select: { username: true } },
+        },
+      }),
     searchFaq: (query, limit) => searchFaq(query, limit),
     searchProductDocs: (query, limit) => searchProductDocs(query, limit),
     recommendSimilar: (recipeId, limit) => findSimilarRecipes(prisma, recipeId, limit),

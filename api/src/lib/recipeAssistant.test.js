@@ -94,4 +94,42 @@ describe("runRecipeAssistant", () => {
     expect(result.toolCalls).toHaveLength(0);
     expect(result.sources).toHaveLength(0);
   });
+
+  it("offers guests only guest tools and refuses a forced login-only call", async () => {
+    const chat = vi
+      .fn()
+      .mockResolvedValueOnce({
+        choices: [
+          {
+            message: {
+              role: "assistant",
+              content: null,
+              tool_calls: [
+                {
+                  id: "call_mine",
+                  type: "function",
+                  function: { name: "list_my_recipes", arguments: "{}" },
+                },
+              ],
+            },
+          },
+        ],
+      })
+      .mockResolvedValueOnce({
+        choices: [{ message: { role: "assistant", content: "Please log in." } }],
+      });
+    const listRecipesByAuthor = vi.fn();
+
+    const result = await runRecipeAssistant({
+      message: "show my recipes",
+      chat,
+      toolDeps: { listRecipesByAuthor },
+    });
+
+    const offered = chat.mock.calls[0][1].map((t) => t.function.name);
+    expect(offered).not.toContain("list_my_recipes");
+    expect(result.toolCalls[0].result.error).toMatch(/Forbidden/);
+    expect(result.sources).toEqual([]);
+    expect(listRecipesByAuthor).not.toHaveBeenCalled();
+  });
 });
