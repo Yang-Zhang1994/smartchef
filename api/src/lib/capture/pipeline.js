@@ -8,7 +8,7 @@ import { detectFileType, imageMime } from "./detect.js";
 import { parseRecipeText } from "./parser.js";
 import { matchIngredients } from "./matcher.js";
 import { validateDraft } from "./validate.js";
-import { extractWithLLM as defaultExtractWithLLM } from "./llmExtract.js";
+import { extractWithLLM as defaultExtractWithLLM, isEmptyDraft } from "./llmExtract.js";
 import { withSpan } from "../tracing.js";
 
 export const SCANNED_PDF_WARNING = "Scanned PDF has no text layer; please enter the recipe manually.";
@@ -21,8 +21,7 @@ const EMPTY_DRAFT = { title: "", instructions: "", ingredients: [] };
 function parsedOrNull(text) {
   const checked = validateDraft(parseRecipeText(text));
   if (!checked.ok) return null;
-  const d = checked.draft;
-  return d.ingredients.length || d.instructions ? d : null;
+  return isEmptyDraft(checked.draft) ? null : checked.draft;
 }
 
 async function runLLM(llm, deps, args, attempts) {

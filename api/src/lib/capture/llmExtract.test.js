@@ -98,6 +98,33 @@ describe("extractWithLLM", () => {
     expect(res.draft).toBeNull();
   });
 
+  it("reports an empty draft as empty without retrying (review I2)", async () => {
+    const { calls, fetchImpl } = scripted(reply({ title: "", instructions: "", ingredients: [] }), reply(GOOD));
+    const res = await extractWithLLM({ ...base, fetchImpl });
+    expect(calls).toHaveLength(1);
+    expect(res.draft).toBeNull();
+    expect(res.attempts.map((a) => a.outcome)).toEqual(["empty"]);
+  });
+
+  it("counts a title-only draft as empty", async () => {
+    const { fetchImpl } = scripted(reply({ title: "Something", instructions: " ", ingredients: [] }));
+    const res = await extractWithLLM({ ...base, fetchImpl });
+    expect(res.attempts.map((a) => a.outcome)).toEqual(["empty"]);
+  });
+
+  it("classifies a timeout while reading the body as timeout, not bad_json (review m3)", async () => {
+    const fetchImpl = async (_url, init) => ({
+      ok: true,
+      status: 200,
+      json: () =>
+        new Promise((_, reject) => {
+          init.signal.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "AbortError" })));
+        }),
+    });
+    const res = await extractWithLLM({ ...base, fetchImpl, timeoutMs: 10 });
+    expect(res.attempts.map((a) => a.outcome)).toEqual(["timeout"]);
+  });
+
   it("never throws when fetch itself rejects", async () => {
     const fetchImpl = async () => {
       throw new Error("ECONNRESET");

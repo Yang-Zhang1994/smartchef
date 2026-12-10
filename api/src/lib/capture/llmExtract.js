@@ -77,6 +77,7 @@ async function attemptOnce({ body, apiKey, fetchImpl, timeoutMs }) {
     });
     if (!res.ok) return { outcome: "http_error", status: res.status };
     const data = await res.json().catch(() => null);
+    if (controller.signal.aborted) return { outcome: "timeout" };
     const content = data?.choices?.[0]?.message?.content;
     let parsed;
     try {
@@ -85,13 +86,21 @@ async function attemptOnce({ body, apiKey, fetchImpl, timeoutMs }) {
       return { outcome: "bad_json" };
     }
     const checked = validateDraft(parsed);
-    return checked.ok ? { outcome: "ok", draft: checked.draft } : { outcome: "bad_json" };
+    if (!checked.ok) return { outcome: "bad_json" };
+    // An unreadable photo or a non-recipe page comes back as an empty draft: let the fallbacks try.
+    if (isEmptyDraft(checked.draft)) return { outcome: "empty" };
+    return { outcome: "ok", draft: checked.draft };
   } catch (e) {
     if (controller.signal.aborted || e?.name === "AbortError") return { outcome: "timeout" };
     return { outcome: "http_error" };
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** No ingredients and no instructions: nothing worth showing on the card. */
+export function isEmptyDraft(draft) {
+  return !draft.ingredients.length && !draft.instructions;
 }
 
 function retryable({ outcome, status }) {
