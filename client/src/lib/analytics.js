@@ -33,7 +33,8 @@ export function trackEvent(name, props) {
   }
 
   const base = import.meta.env.VITE_API_BASE_URL || "";
-  if (base) {
+  // Local dev has no API base; the Vite proxy forwards same-origin /api calls.
+  if (base || import.meta.env.DEV) {
     fetch(`${base.replace(/\/$/, "")}/api/analytics/event`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
