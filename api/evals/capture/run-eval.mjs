@@ -110,7 +110,11 @@ function markdown(rows, agg, meta) {
           "> check (CI gate), not evidence the parser handles arbitrary PDFs. The image rows are tesseract OCR + parser.",
           "",
         ]
-      : []),
+      : [
+          "> Fixtures are synthetic and cleanly typeset (the degraded photos have mild rotation, blur and noise). Real photos",
+          "> will score lower; treat this as an end-to-end check of the pipeline, not production accuracy.",
+          "",
+        ]),
     "Metrics: title = normalized exact match; ingredient P/R/F1 on normalized names, averaged per document;",
     "amounts = exact (normalized) on matched names; instructions = token-set F1 ≥ 0.8; latency is the full pipeline per document.",
     "",

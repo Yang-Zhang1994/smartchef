@@ -1,0 +1,2886 @@
+{
+  "meta": {
+    "mode": "live",
+    "date": "2026-12-10",
+    "model": "gpt-4o-mini",
+    "commit": "d87136e"
+  },
+  "aggregate": {
+    "overall": {
+      "n": 40,
+      "titleAcc": 1,
+      "ingP": 0.9922619047619048,
+      "ingR": 0.9922619047619048,
+      "ingF1": 0.9922619047619048,
+      "amountAcc": 1,
+      "instructionsAcc": 1,
+      "p50Ms": 8029,
+      "p95Ms": 11535
+    },
+    "byType": {
+      "pdf": {
+        "n": 20,
+        "titleAcc": 1,
+        "ingP": 0.9845238095238095,
+        "ingR": 0.9845238095238095,
+        "ingF1": 0.9845238095238095,
+        "amountAcc": 1,
+        "instructionsAcc": 1,
+        "p50Ms": 6352,
+        "p95Ms": 8129
+      },
+      "image_clean": {
+        "n": 10,
+        "titleAcc": 1,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsAcc": 1,
+        "p50Ms": 9944,
+        "p95Ms": 11879
+      },
+      "image_degraded": {
+        "n": 10,
+        "titleAcc": 1,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsAcc": 1,
+        "p50Ms": 11188,
+        "p95Ms": 11845
+      }
+    },
+    "bySource": {
+      "llm-text": 20,
+      "llm-vision": 20
+    }
+  },
+  "rows": [
+    {
+      "id": "01",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 2116,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 1979
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Classic Margherita Pizza",
+        "instructions": "1. Stretch dough with flour, brush with olive oil and minced garlic.\n2. Top with sliced tomato, torn basil, and cheese.\n3. Bake at 475°F until the crust is golden, about 12 minutes.",
+        "ingredients": [
+          {
+            "name": "all-purpose flour",
+            "amount": "1 cup",
+            "ingredientId": 29,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "1/2 cup",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "fresh basil",
+            "amount": "2 tbsp",
+            "ingredientId": 49,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "2 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "salt",
+            "amount": "1 tsp",
+            "ingredientId": 1,
+            "matched": true
+          },
+          {
+            "name": "cheddar cheese",
+            "amount": "1 can",
+            "ingredientId": 37,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 1950,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 1794
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Spaghetti Carbonara",
+        "instructions": "1. Cook pasta until al dente; crisp bacon in a pan.\n2. Whisk eggs with parmesan and pepper.\n3. Toss hot pasta with bacon, then remove from heat and fold in egg mixture until silky.",
+        "ingredients": [
+          {
+            "name": "pasta",
+            "amount": "1/2 cup",
+            "ingredientId": 27,
+            "matched": true
+          },
+          {
+            "name": "eggs",
+            "amount": "200 g",
+            "ingredientId": 33,
+            "matched": true
+          },
+          {
+            "name": "parmesan cheese",
+            "amount": "1 lb",
+            "ingredientId": 38,
+            "matched": true
+          },
+          {
+            "name": "bacon",
+            "amount": "2",
+            "ingredientId": 41,
+            "matched": true
+          },
+          {
+            "name": "black pepper",
+            "amount": "1 tsp",
+            "ingredientId": 2,
+            "matched": true
+          },
+          {
+            "name": "salt",
+            "amount": "1 pinch",
+            "ingredientId": 1,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "03",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 2878,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 2734
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Tomato Basil Soup",
+        "instructions": "1. Sauté onion and garlic in olive oil until soft.\n2. Add tomato and stock; simmer 20 minutes.\n3. Blend smooth, stir in cream and basil, season with salt.",
+        "ingredients": [
+          {
+            "name": "tomato",
+            "amount": "200 g",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "fresh basil",
+            "amount": "1 tbsp",
+            "ingredientId": 49,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "2 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "1 can",
+            "ingredientId": 6,
+            "matched": true
+          },
+          {
+            "name": "vegetable stock",
+            "amount": "250 ml",
+            "ingredientId": 60,
+            "matched": true
+          },
+          {
+            "name": "heavy cream",
+            "amount": "1 cup",
+            "ingredientId": 35,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 2343,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 2187
+        }
+      ],
+      "catalogMatchRate": 0.8333333333333334,
+      "score": {
+        "titleOk": true,
+        "ingP": 0.8333333333333334,
+        "ingR": 0.8333333333333334,
+        "ingF1": 0.8333333333333334,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Caprese Salad",
+        "instructions": "1. Slice tomatoes and arrange with basil leaves.\n2. Drizzle olive oil and a splash of vinegar.\n3. Finish with salt and cracked pepper.",
+        "ingredients": [
+          {
+            "name": "tomato",
+            "amount": "1 lb",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "basil",
+            "amount": "2 tbsp",
+            "ingredientId": null,
+            "matched": false
+          },
+          {
+            "name": "olive oil",
+            "amount": "2 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "apple cider vinegar",
+            "amount": "1 tbsp",
+            "ingredientId": 59,
+            "matched": true
+          },
+          {
+            "name": "salt",
+            "amount": "1 tsp",
+            "ingredientId": 1,
+            "matched": true
+          },
+          {
+            "name": "black pepper",
+            "amount": "1 pinch",
+            "ingredientId": 2,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 1848,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 1844
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Minestrone",
+        "instructions": "1. Sweat onion, carrot, and celery in olive oil.\n2. Add tomato, stock, and beans; simmer 25 minutes.\n3. Stir in pasta and oregano; cook until pasta is tender.",
+        "ingredients": [
+          {
+            "name": "pasta",
+            "amount": "2",
+            "ingredientId": 27,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "3",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "carrot",
+            "amount": "1 can",
+            "ingredientId": 10,
+            "matched": true
+          },
+          {
+            "name": "celery",
+            "amount": "250 ml",
+            "ingredientId": 11,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "1 cup",
+            "ingredientId": 6,
+            "matched": true
+          },
+          {
+            "name": "vegetable stock",
+            "amount": "1/2 cup",
+            "ingredientId": 60,
+            "matched": true
+          },
+          {
+            "name": "green beans",
+            "amount": "200 g",
+            "ingredientId": 22,
+            "matched": true
+          },
+          {
+            "name": "dried oregano",
+            "amount": "1 tsp",
+            "ingredientId": 50,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 3361,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 3355
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Creamy Mushroom Risotto",
+        "instructions": "1. Toast rice in butter, then add warm stock ladle by ladle.\n2. Sauté mushrooms with garlic and fold in at the end.\n3. Finish with parmesan and adjust seasoning.",
+        "ingredients": [
+          {
+            "name": "rice",
+            "amount": "3",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "mushroom",
+            "amount": "1 can",
+            "ingredientId": 13,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "250 ml",
+            "ingredientId": 6,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "parmesan cheese",
+            "amount": "1/2 cup",
+            "ingredientId": 38,
+            "matched": true
+          },
+          {
+            "name": "butter",
+            "amount": "1 tbsp",
+            "ingredientId": 4,
+            "matched": true
+          },
+          {
+            "name": "vegetable stock",
+            "amount": "1 lb",
+            "ingredientId": 60,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "07",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 4618,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 4614
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Spinach and Ricotta Lasagna",
+        "instructions": "1. Layer cooked pasta with wilted spinach and herbed yogurt.\n2. Spread garlicky tomato sauce between layers.\n3. Top with cheese and bake until bubbling.",
+        "ingredients": [
+          {
+            "name": "pasta",
+            "amount": "1 can",
+            "ingredientId": 27,
+            "matched": true
+          },
+          {
+            "name": "spinach",
+            "amount": "250 ml",
+            "ingredientId": 14,
+            "matched": true
+          },
+          {
+            "name": "plain yogurt",
+            "amount": "1 cup",
+            "ingredientId": 36,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "1/2 cup",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "dried oregano",
+            "amount": "1 tsp",
+            "ingredientId": 50,
+            "matched": true
+          },
+          {
+            "name": "cheddar cheese",
+            "amount": "2",
+            "ingredientId": 37,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "08",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 5691,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 5686
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Tomato Garlic Pasta",
+        "instructions": "1. Cook pasta; gently sauté garlic in olive oil.\n2. Add chopped tomato and simmer until saucy.\n3. Toss pasta with sauce, basil, and parmesan.",
+        "ingredients": [
+          {
+            "name": "pasta",
+            "amount": "250 ml",
+            "ingredientId": 27,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "1 cup",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "1 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "fresh basil",
+            "amount": "1 tbsp",
+            "ingredientId": 49,
+            "matched": true
+          },
+          {
+            "name": "parmesan cheese",
+            "amount": "2",
+            "ingredientId": 38,
+            "matched": true
+          },
+          {
+            "name": "salt",
+            "amount": "1 tsp",
+            "ingredientId": 1,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "09",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 6926,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 6922
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Creamy Tomato Pasta",
+        "instructions": "1. Simmer garlic and tomato in olive oil.\n2. Stir in cream and parmesan for a pink sauce.\n3. Coat pasta and finish with basil.",
+        "ingredients": [
+          {
+            "name": "pasta",
+            "amount": "1 cup",
+            "ingredientId": 27,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "1/2 cup",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "heavy cream",
+            "amount": "1 lb",
+            "ingredientId": 35,
+            "matched": true
+          },
+          {
+            "name": "parmesan cheese",
+            "amount": "2",
+            "ingredientId": 38,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "2 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "fresh basil",
+            "amount": "2 tbsp",
+            "ingredientId": 49,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 8029,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 8022
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "One-Pot Pasta Primavera",
+        "instructions": "1. Cook pasta with vegetables in lightly salted water.\n2. Drain, reserving liquid; toss with garlic oil.\n3. Add parmesan and a splash of pasta water.",
+        "ingredients": [
+          {
+            "name": "pasta",
+            "amount": "1/2 cup",
+            "ingredientId": 27,
+            "matched": true
+          },
+          {
+            "name": "zucchini",
+            "amount": "200 g",
+            "ingredientId": 17,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 tsp",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "2",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "1 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "parmesan cheese",
+            "amount": "250 ml",
+            "ingredientId": 38,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "11",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 8166,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 8162
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Chicken Tikka Masala",
+        "instructions": "1. Brown chicken with ginger, garlic, and cumin.\n2. Simmer in tomato until thickened, then stir in cream.\n3. Serve over steamed rice.",
+        "ingredients": [
+          {
+            "name": "chicken breast",
+            "amount": "200 g",
+            "ingredientId": 39,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "1 lb",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "heavy cream",
+            "amount": "2",
+            "ingredientId": 35,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "1 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "ground cumin",
+            "amount": "1 tsp",
+            "ingredientId": 54,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "1 cup",
+            "ingredientId": 26,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 8129,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 8122
+        }
+      ],
+      "catalogMatchRate": 0.8571428571428571,
+      "score": {
+        "titleOk": true,
+        "ingP": 0.8571428571428571,
+        "ingR": 0.8571428571428571,
+        "ingF1": 0.8571428571428571,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Beef and Broccoli",
+        "instructions": "1. Stir-fry beef until browned; set aside.\n2. Flash-cook broccoli with garlic and ginger.\n3. Return beef, add soy sauce, serve over rice with sesame oil.",
+        "ingredients": [
+          {
+            "name": "beef",
+            "amount": "1 lb",
+            "ingredientId": null,
+            "matched": false
+          },
+          {
+            "name": "broccoli",
+            "amount": "2",
+            "ingredientId": 16,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "2 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "1 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "1 cup",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "sesame oil",
+            "amount": "2 tbsp",
+            "ingredientId": 62,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "13",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 7382,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 7378
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Vegetable Stir-Fry",
+        "instructions": "1. Cut vegetables evenly for quick cooking.\n2. Stir-fry over high heat with garlic and ginger.\n3. Season with soy sauce and sesame oil; serve over rice.",
+        "ingredients": [
+          {
+            "name": "broccoli",
+            "amount": "2",
+            "ingredientId": 16,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 tsp",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "carrot",
+            "amount": "1 can",
+            "ingredientId": 10,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "2 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "1 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "sesame oil",
+            "amount": "1 tbsp",
+            "ingredientId": 62,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "1 lb",
+            "ingredientId": 26,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "14",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 6352,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 6346
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Thai Green Curry with Vegetables",
+        "instructions": "1. Simmer coconut milk with ginger and garlic.\n2. Add vegetables and fish sauce; cook until tender.\n3. Finish with basil and serve with rice.",
+        "ingredients": [
+          {
+            "name": "coconut milk",
+            "amount": "3",
+            "ingredientId": 61,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 pinch",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "zucchini",
+            "amount": "250 ml",
+            "ingredientId": 17,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "2 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "fish sauce",
+            "amount": "1 tbsp",
+            "ingredientId": 68,
+            "matched": true
+          },
+          {
+            "name": "fresh basil",
+            "amount": "1 tbsp",
+            "ingredientId": 49,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "2",
+            "ingredientId": 26,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "15",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 6407,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 6402
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Korean Bibimbap Bowl",
+        "instructions": "1. Arrange rice with sautéed beef, spinach, and carrot.\n2. Fry an egg sunny-side up for the top.\n3. Drizzle soy sauce and sesame oil before mixing.",
+        "ingredients": [
+          {
+            "name": "rice",
+            "amount": "1 can",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "eggs",
+            "amount": "250 ml",
+            "ingredientId": 33,
+            "matched": true
+          },
+          {
+            "name": "spinach",
+            "amount": "1 cup",
+            "ingredientId": 14,
+            "matched": true
+          },
+          {
+            "name": "carrot",
+            "amount": "1/2 cup",
+            "ingredientId": 10,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "1 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "sesame oil",
+            "amount": "2 tbsp",
+            "ingredientId": 62,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "ground beef",
+            "amount": "3",
+            "ingredientId": 40,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "16",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 6579,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 6573
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Miso-Glazed Eggplant",
+        "instructions": "1. Roast eggplant halves until soft.\n2. Brush with soy, ginger, garlic, honey glaze.\n3. Serve over rice with sesame oil.",
+        "ingredients": [
+          {
+            "name": "eggplant",
+            "amount": "250 ml",
+            "ingredientId": 64,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "1 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "1 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "sesame oil",
+            "amount": "2 tbsp",
+            "ingredientId": 62,
+            "matched": true
+          },
+          {
+            "name": "honey",
+            "amount": "1 tbsp",
+            "ingredientId": 58,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "3",
+            "ingredientId": 26,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 6818,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 6813
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Shrimp Pad Thai",
+        "instructions": "1. Soak noodles (pasta) until pliable.\n2. Stir-fry shrimp and garlic, push aside and scramble eggs.\n3. Toss with soy, lime, and peanut butter sauce.",
+        "ingredients": [
+          {
+            "name": "shrimp",
+            "amount": "1 cup",
+            "ingredientId": 43,
+            "matched": true
+          },
+          {
+            "name": "pasta",
+            "amount": "1/2 cup",
+            "ingredientId": 27,
+            "matched": true
+          },
+          {
+            "name": "peanut butter",
+            "amount": "1 tbsp",
+            "ingredientId": 67,
+            "matched": true
+          },
+          {
+            "name": "lime",
+            "amount": "1 lb",
+            "ingredientId": 46,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "1 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "eggs",
+            "amount": "3",
+            "ingredientId": 33,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "18",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 6806,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 6800
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Teriyaki Chicken Bowl",
+        "instructions": "1. Simmer soy, honey, ginger, and garlic for teriyaki glaze.\n2. Pan-sear chicken and steam broccoli.\n3. Slice chicken over rice and glaze generously.",
+        "ingredients": [
+          {
+            "name": "chicken breast",
+            "amount": "1/2 cup",
+            "ingredientId": 39,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "200 g",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "2 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "2 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "honey",
+            "amount": "1 tbsp",
+            "ingredientId": 58,
+            "matched": true
+          },
+          {
+            "name": "sesame oil",
+            "amount": "2 tbsp",
+            "ingredientId": 62,
+            "matched": true
+          },
+          {
+            "name": "broccoli",
+            "amount": "1 cup",
+            "ingredientId": 16,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 6641,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 6635
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Soy-Ginger Tofu Stir-Fry",
+        "instructions": "1. Crisp tofu cubes in a hot pan.\n2. Add broccoli, ginger, and garlic.\n3. Finish with soy sauce and serve over rice.",
+        "ingredients": [
+          {
+            "name": "tofu",
+            "amount": "200 g",
+            "ingredientId": 42,
+            "matched": true
+          },
+          {
+            "name": "broccoli",
+            "amount": "1 lb",
+            "ingredientId": 16,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "1 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "1 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "sesame oil",
+            "amount": "2 tbsp",
+            "ingredientId": 62,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "1 cup",
+            "ingredientId": 26,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "type": "pdf",
+      "source": "llm-text",
+      "ms": 6285,
+      "attempts": [
+        {
+          "stage": "llm-text",
+          "outcome": "ok",
+          "ms": 6279
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Honey Garlic Chicken",
+        "instructions": "1. Sear chicken until golden.\n2. Simmer with honey, soy, garlic, and ginger until glossy.\n3. Serve over rice.",
+        "ingredients": [
+          {
+            "name": "chicken breast",
+            "amount": "1 lb",
+            "ingredientId": 39,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "honey",
+            "amount": "2 tbsp",
+            "ingredientId": 58,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "1 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "250 ml",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "2 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "21",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 7122,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 7120
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Ginger Scallion Noodles",
+        "instructions": "1. Cook noodles and drain.\n2. Sauté ginger, garlic, and onion in sesame oil.\n3. Toss noodles with soy sauce and aromatics.",
+        "ingredients": [
+          {
+            "name": "pasta",
+            "amount": "2",
+            "ingredientId": 27,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "1 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "1 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "sesame oil",
+            "amount": "2 tbsp",
+            "ingredientId": 62,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "1/2 cup",
+            "ingredientId": 6,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "22",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 7717,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 7716
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Pepper Steak Stir-Fry",
+        "instructions": "1. Stir-fry beef with garlic and ginger.\n2. Add bell pepper strips and soy sauce.\n3. Serve over rice with sesame oil.",
+        "ingredients": [
+          {
+            "name": "ground beef",
+            "amount": "3",
+            "ingredientId": 40,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 pinch",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "2 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "1 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "200 g",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "sesame oil",
+            "amount": "2 tbsp",
+            "ingredientId": 62,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "23",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 9039,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 9039
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Mushroom Fried Rice",
+        "instructions": "1. Use day-old rice for best texture.\n2. Scramble eggs, then stir-fry mushrooms and garlic.\n3. Toss rice with soy, peas, and eggs.",
+        "ingredients": [
+          {
+            "name": "rice",
+            "amount": "1 can",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "mushroom",
+            "amount": "250 ml",
+            "ingredientId": 13,
+            "matched": true
+          },
+          {
+            "name": "eggs",
+            "amount": "1 cup",
+            "ingredientId": 33,
+            "matched": true
+          },
+          {
+            "name": "soy sauce",
+            "amount": "2 tbsp",
+            "ingredientId": 56,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "green peas",
+            "amount": "1 lb",
+            "ingredientId": 21,
+            "matched": true
+          },
+          {
+            "name": "sesame oil",
+            "amount": "1 tbsp",
+            "ingredientId": 62,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "24",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 10871,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 10871
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Beef Tacos with Fresh Salsa",
+        "instructions": "1. Brown beef with onion and paprika.\n2. Dice tomato, pepper, and cilantro for salsa.\n3. Serve in warm shells with cheese and lime.",
+        "ingredients": [
+          {
+            "name": "ground beef",
+            "amount": "250 ml",
+            "ingredientId": 40,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "1 cup",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 tsp",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "cheddar cheese",
+            "amount": "200 g",
+            "ingredientId": 37,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "1 lb",
+            "ingredientId": 6,
+            "matched": true
+          },
+          {
+            "name": "paprika",
+            "amount": "1 pinch",
+            "ingredientId": 53,
+            "matched": true
+          },
+          {
+            "name": "fresh cilantro",
+            "amount": "1 tbsp",
+            "ingredientId": 48,
+            "matched": true
+          },
+          {
+            "name": "lime",
+            "amount": "1 can",
+            "ingredientId": 46,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "25",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 11371,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11371
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Huevos Rancheros",
+        "instructions": "1. Simmer tomato, pepper, and onion for ranchero sauce.\n2. Warm beans; fry eggs sunny-side up.\n3. Layer beans, eggs, cheese, and hot sauce.",
+        "ingredients": [
+          {
+            "name": "eggs",
+            "amount": "1 cup",
+            "ingredientId": 33,
+            "matched": true
+          },
+          {
+            "name": "black beans",
+            "amount": "1/2 cup",
+            "ingredientId": 24,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "200 g",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 tsp",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "cheddar cheese",
+            "amount": "2",
+            "ingredientId": 37,
+            "matched": true
+          },
+          {
+            "name": "hot sauce",
+            "amount": "2 tbsp",
+            "ingredientId": 63,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "1 can",
+            "ingredientId": 6,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "26",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 11879,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11878
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Stuffed Bell Peppers",
+        "instructions": "1. Hollow peppers and blanch briefly.\n2. Mix cooked rice, beef, tomato, and onion with paprika.\n3. Stuff peppers, top with cheese, bake until tender.",
+        "ingredients": [
+          {
+            "name": "bell pepper",
+            "amount": "1 tsp",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "ground beef",
+            "amount": "200 g",
+            "ingredientId": 40,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "1 lb",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "2",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "3",
+            "ingredientId": 6,
+            "matched": true
+          },
+          {
+            "name": "cheddar cheese",
+            "amount": "1 can",
+            "ingredientId": 37,
+            "matched": true
+          },
+          {
+            "name": "paprika",
+            "amount": "1 tsp",
+            "ingredientId": 53,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "27",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 11274,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11274
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Falafel Rice Bowls",
+        "instructions": "1. Mash chickpeas with garlic, cumin, and herbs; form patties and bake.\n2. Serve over rice with yogurt and lime.\n3. Garnish with cilantro.",
+        "ingredients": [
+          {
+            "name": "chickpeas",
+            "amount": "200 g",
+            "ingredientId": 23,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "1 lb",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "fresh cilantro",
+            "amount": "2 tbsp",
+            "ingredientId": 48,
+            "matched": true
+          },
+          {
+            "name": "lime",
+            "amount": "3",
+            "ingredientId": 46,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "ground cumin",
+            "amount": "1 tsp",
+            "ingredientId": 54,
+            "matched": true
+          },
+          {
+            "name": "plain yogurt",
+            "amount": "1 cup",
+            "ingredientId": 36,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "28",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 10285,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 10285
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Black Bean Burrito Bowl",
+        "instructions": "1. Season beans with cumin and onion.\n2. Layer rice, beans, tomato, and pepper.\n3. Top with cheese and cilantro.",
+        "ingredients": [
+          {
+            "name": "black beans",
+            "amount": "1 lb",
+            "ingredientId": 24,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "2",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "3",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 pinch",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "cheddar cheese",
+            "amount": "250 ml",
+            "ingredientId": 37,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "1 cup",
+            "ingredientId": 6,
+            "matched": true
+          },
+          {
+            "name": "ground cumin",
+            "amount": "1 tsp",
+            "ingredientId": 54,
+            "matched": true
+          },
+          {
+            "name": "fresh cilantro",
+            "amount": "2 tbsp",
+            "ingredientId": 48,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "29",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 9944,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 9944
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Cheesy Bean Skillet",
+        "instructions": "1. Sauté onion and pepper; add beans and tomato.\n2. Simmer with paprika until thick.\n3. Melt cheese on top and finish with hot sauce.",
+        "ingredients": [
+          {
+            "name": "black beans",
+            "amount": "2",
+            "ingredientId": 24,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "3",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 pinch",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "cheddar cheese",
+            "amount": "250 ml",
+            "ingredientId": 37,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "1 cup",
+            "ingredientId": 6,
+            "matched": true
+          },
+          {
+            "name": "paprika",
+            "amount": "1 tsp",
+            "ingredientId": 53,
+            "matched": true
+          },
+          {
+            "name": "hot sauce",
+            "amount": "1 tbsp",
+            "ingredientId": 63,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "30",
+      "type": "image_clean",
+      "source": "llm-vision",
+      "ms": 9621,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 9621
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Garlic Butter Shrimp",
+        "instructions": "1. Melt butter with garlic until fragrant.\n2. Sear shrimp 1–2 minutes per side.\n3. Finish with lemon juice and parsley.",
+        "ingredients": [
+          {
+            "name": "shrimp",
+            "amount": "3",
+            "ingredientId": 43,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "butter",
+            "amount": "2 tbsp",
+            "ingredientId": 4,
+            "matched": true
+          },
+          {
+            "name": "lemon",
+            "amount": "1 cup",
+            "ingredientId": 45,
+            "matched": true
+          },
+          {
+            "name": "fresh parsley",
+            "amount": "1 tbsp",
+            "ingredientId": 47,
+            "matched": true
+          },
+          {
+            "name": "salt",
+            "amount": "1 pinch",
+            "ingredientId": 1,
+            "matched": true
+          },
+          {
+            "name": "black pepper",
+            "amount": "1 tsp",
+            "ingredientId": 2,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "31",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 10384,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 10383
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Baked Salmon with Lemon",
+        "instructions": "1. Place salmon on a lined sheet.\n2. Drizzle olive oil, garlic, lemon, salt, and pepper.\n3. Bake at 400°F until flaky, about 12 minutes.",
+        "ingredients": [
+          {
+            "name": "salmon fillet",
+            "amount": "1 can",
+            "ingredientId": 44,
+            "matched": true
+          },
+          {
+            "name": "lemon",
+            "amount": "250 ml",
+            "ingredientId": 45,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "1 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "fresh parsley",
+            "amount": "2 tbsp",
+            "ingredientId": 47,
+            "matched": true
+          },
+          {
+            "name": "salt",
+            "amount": "1 tsp",
+            "ingredientId": 1,
+            "matched": true
+          },
+          {
+            "name": "black pepper",
+            "amount": "1 pinch",
+            "ingredientId": 2,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "32",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 11201,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11199
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Lemon Herb Salmon Rice Bowl",
+        "instructions": "1. Bake salmon with lemon and garlic.\n2. Flake over steamed rice.\n3. Drizzle with butter, olive oil, and parsley.",
+        "ingredients": [
+          {
+            "name": "salmon fillet",
+            "amount": "250 ml",
+            "ingredientId": 44,
+            "matched": true
+          },
+          {
+            "name": "rice",
+            "amount": "1 cup",
+            "ingredientId": 26,
+            "matched": true
+          },
+          {
+            "name": "lemon",
+            "amount": "1/2 cup",
+            "ingredientId": 45,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "fresh parsley",
+            "amount": "1 tbsp",
+            "ingredientId": 47,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "1 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "butter",
+            "amount": "2 tbsp",
+            "ingredientId": 4,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "33",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 11168,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11165
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Garlic Lemon Shrimp Pasta",
+        "instructions": "Cook pasta; sauté shrimp with garlic in butter.\nDeglaze with lemon and olive oil.\nToss with pasta and parsley.",
+        "ingredients": [
+          {
+            "name": "shrimp",
+            "amount": "1 cup",
+            "ingredientId": 43,
+            "matched": true
+          },
+          {
+            "name": "pasta",
+            "amount": "1/2 cup",
+            "ingredientId": 27,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "lemon",
+            "amount": "1 lb",
+            "ingredientId": 45,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "1 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "fresh parsley",
+            "amount": "1 tbsp",
+            "ingredientId": 47,
+            "matched": true
+          },
+          {
+            "name": "butter",
+            "amount": "1 tbsp",
+            "ingredientId": 4,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "34",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 11535,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11533
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Crispy Fish Tacos",
+        "instructions": "1. Season salmon and pan-sear until crisp.\n2. Shred spinach for a quick slaw with lime and cilantro.\n3. Serve with yogurt and hot sauce.",
+        "ingredients": [
+          {
+            "name": "salmon fillet",
+            "amount": "1/2 cup",
+            "ingredientId": 44,
+            "matched": true
+          },
+          {
+            "name": "spinach",
+            "amount": "200 g",
+            "ingredientId": 14,
+            "matched": true
+          },
+          {
+            "name": "lime",
+            "amount": "1 lb",
+            "ingredientId": 46,
+            "matched": true
+          },
+          {
+            "name": "fresh cilantro",
+            "amount": "2 tbsp",
+            "ingredientId": 48,
+            "matched": true
+          },
+          {
+            "name": "hot sauce",
+            "amount": "2 tbsp",
+            "ingredientId": 63,
+            "matched": true
+          },
+          {
+            "name": "plain yogurt",
+            "amount": "1 can",
+            "ingredientId": 36,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "35",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 11534,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11532
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Greek Salad with Feta",
+        "instructions": "Cube tomato and zucchini.\nToss with olive oil, lemon, oregano, salt, and pepper.\nCrumble feta on top.",
+        "ingredients": [
+          {
+            "name": "tomato",
+            "amount": "200 g",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "zucchini",
+            "amount": "1 lb",
+            "ingredientId": 17,
+            "matched": true
+          },
+          {
+            "name": "feta cheese",
+            "amount": "2",
+            "ingredientId": 65,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "2 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "lemon",
+            "amount": "1 can",
+            "ingredientId": 45,
+            "matched": true
+          },
+          {
+            "name": "dried oregano",
+            "amount": "1 tsp",
+            "ingredientId": 50,
+            "matched": true
+          },
+          {
+            "name": "salt",
+            "amount": "1 pinch",
+            "ingredientId": 1,
+            "matched": true
+          },
+          {
+            "name": "black pepper",
+            "amount": "1 tsp",
+            "ingredientId": 2,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "36",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 10969,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 10968
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Ratatouille",
+        "instructions": "1. Slice vegetables evenly.\n2. Layer in a baking dish with garlic and olive oil.\n3. Bake until tender; finish with basil.",
+        "ingredients": [
+          {
+            "name": "zucchini",
+            "amount": "1 lb",
+            "ingredientId": 17,
+            "matched": true
+          },
+          {
+            "name": "eggplant",
+            "amount": "2",
+            "ingredientId": 64,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "3",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 pinch",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "250 ml",
+            "ingredientId": 6,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "2 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "fresh basil",
+            "amount": "2 tbsp",
+            "ingredientId": 49,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "37",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 10984,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 10983
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Mediterranean Chickpea Bowl",
+        "instructions": "Combine chickpeas, tomato, and zucchini.\nDress with olive oil and lemon.\nTop with feta and parsley.",
+        "ingredients": [
+          {
+            "name": "chickpeas",
+            "amount": "2",
+            "ingredientId": 23,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "3",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "zucchini",
+            "amount": "1 can",
+            "ingredientId": 17,
+            "matched": true
+          },
+          {
+            "name": "feta cheese",
+            "amount": "250 ml",
+            "ingredientId": 65,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "1 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "lemon",
+            "amount": "1/2 cup",
+            "ingredientId": 45,
+            "matched": true
+          },
+          {
+            "name": "fresh parsley",
+            "amount": "2 tbsp",
+            "ingredientId": 47,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "38",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 11188,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11187
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Quinoa Veggie Bowl",
+        "instructions": "1. Cook quinoa and fluff.\n2. Sauté pepper and spinach; add chickpeas and cumin.\n3. Serve bowls with lemon and olive oil.",
+        "ingredients": [
+          {
+            "name": "quinoa",
+            "amount": "3",
+            "ingredientId": 28,
+            "matched": true
+          },
+          {
+            "name": "chickpeas",
+            "amount": "1 can",
+            "ingredientId": 23,
+            "matched": true
+          },
+          {
+            "name": "bell pepper",
+            "amount": "1 tsp",
+            "ingredientId": 12,
+            "matched": true
+          },
+          {
+            "name": "spinach",
+            "amount": "1 cup",
+            "ingredientId": 14,
+            "matched": true
+          },
+          {
+            "name": "lemon",
+            "amount": "1/2 cup",
+            "ingredientId": 45,
+            "matched": true
+          },
+          {
+            "name": "olive oil",
+            "amount": "1 tbsp",
+            "ingredientId": 3,
+            "matched": true
+          },
+          {
+            "name": "ground cumin",
+            "amount": "1 tsp",
+            "ingredientId": 54,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "39",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 11308,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11307
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Coconut Curry Lentils",
+        "instructions": "1. Simmer lentils in coconut milk with ginger and garlic.\n2. Stir in tomato and cumin.\n3. Wilt spinach before serving.",
+        "ingredients": [
+          {
+            "name": "red lentils",
+            "amount": "1 can",
+            "ingredientId": 25,
+            "matched": true
+          },
+          {
+            "name": "coconut milk",
+            "amount": "250 ml",
+            "ingredientId": 61,
+            "matched": true
+          },
+          {
+            "name": "ginger",
+            "amount": "2 tbsp",
+            "ingredientId": 8,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "200 g",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "ground cumin",
+            "amount": "1 tsp",
+            "ingredientId": 54,
+            "matched": true
+          },
+          {
+            "name": "spinach",
+            "amount": "2",
+            "ingredientId": 14,
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "40",
+      "type": "image_degraded",
+      "source": "llm-vision",
+      "ms": 11845,
+      "attempts": [
+        {
+          "stage": "llm-vision",
+          "outcome": "ok",
+          "ms": 11843
+        }
+      ],
+      "catalogMatchRate": 1,
+      "score": {
+        "titleOk": true,
+        "ingP": 1,
+        "ingR": 1,
+        "ingF1": 1,
+        "amountAcc": 1,
+        "instructionsOk": true
+      },
+      "draft": {
+        "title": "Lentil Tomato Soup",
+        "instructions": "1. Sauté onion, carrot, and garlic.\n2. Add lentils, tomato, stock, and cumin.\n3. Simmer until lentils break down.",
+        "ingredients": [
+          {
+            "name": "red lentils",
+            "amount": "250 ml",
+            "ingredientId": 25,
+            "matched": true
+          },
+          {
+            "name": "tomato",
+            "amount": "1 cup",
+            "ingredientId": 9,
+            "matched": true
+          },
+          {
+            "name": "carrot",
+            "amount": "1/2 cup",
+            "ingredientId": 10,
+            "matched": true
+          },
+          {
+            "name": "yellow onion",
+            "amount": "200 g",
+            "ingredientId": 6,
+            "matched": true
+          },
+          {
+            "name": "garlic",
+            "amount": "2 cloves",
+            "ingredientId": 5,
+            "matched": true
+          },
+          {
+            "name": "vegetable stock",
+            "amount": "2",
+            "ingredientId": 60,
+            "matched": true
+          },
+          {
+            "name": "ground cumin",
+            "amount": "1 tsp",
+            "ingredientId": 54,
+            "matched": true
+          }
+        ]
+      }
+    }
+  ]
+}
