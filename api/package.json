@@ -20,6 +20,7 @@
     "seed": "node prisma/seed.js"
   },
   "dependencies": {
+    "@opentelemetry/api": "^1.9.0",
     "@prisma/client": "^6.5.0",
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
@@ -27,7 +28,9 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
-    "prisma": "^6.5.0"
+    "pdfjs-dist": "^4.10.38",
+    "prisma": "^6.5.0",
+    "tesseract.js": "^6.0.1"
   },
   "devDependencies": {
     "vitest": "^3.2.7"
