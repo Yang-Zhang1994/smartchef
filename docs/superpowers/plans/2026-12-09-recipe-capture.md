@@ -15,7 +15,7 @@
 - Capture stays local-only: no Render env changes, no push, no deploy (Yang's go-ahead covered building, not publishing).
 - OpenAI is called with plain `fetch`, never the SDK; model from `OPENAI_MODEL` (default `gpt-4o-mini`), temperature 0, `response_format: json_schema` strict.
 - Upload limit 8 MB; types PDF, JPEG, PNG, WebP by magic bytes; others → 415.
-- `CAPTURE_LLM_TIMEOUT_MS` default 20000; one retry on timeout, 429, 5xx, or invalid JSON, 500 ms backoff.
+- `CAPTURE_LLM_TIMEOUT_MS` default 20000; one retry on timeout, 429, 5xx, or invalid JSON, 500 ms backoff. *(Superseded in Task 9 by the drill: default 15000, timeouts not retried.)*
 - `CAPTURE_DAILY_LIMIT` default 20 per user per day; `CAPTURE_LLM_ENABLED=false` skips the LLM stage.
 - `CAPTURE_FAULT=timeout|bad_json|http_500` applies only when the LLM stage runs and `NODE_ENV !== "production"`.
 - Scanned PDF threshold: fewer than 40 non-space characters of text.

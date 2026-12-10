@@ -2,14 +2,14 @@
 
 - Mode: **parser** (LLM skipped: PDF → rule-based parser, image → tesseract OCR + parser)
 - Fixtures: 40 synthetic documents generated from the seeded recipes (`api/evals/capture/fixtures`)
-- Commit: `be78a9b`
+- Commit: `b4bbad7`
 
 | Slice | n | Title | Ingr. P | Ingr. R | Ingr. F1 | Amounts | Instructions | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|---|
 | PDF (text layer) | 20 | 100.0% | 1.00 | 1.00 | 1.00 | 100.0% | 100.0% | 1 | 2 |
-| Image, clean | 10 | 100.0% | 0.89 | 0.89 | 0.89 | 96.9% | 100.0% | 227 | 346 |
-| Image, degraded | 10 | 100.0% | 0.63 | 0.64 | 0.63 | 82.3% | 80.0% | 209 | 229 |
-| **All** | 40 | 100.0% | 0.88 | 0.88 | 0.88 | 94.8% | 95.0% | 100 | 234 |
+| Image, clean | 10 | 100.0% | 0.89 | 0.89 | 0.89 | 96.9% | 100.0% | 230 | 361 |
+| Image, degraded | 10 | 100.0% | 0.63 | 0.64 | 0.63 | 82.3% | 80.0% | 211 | 229 |
+| **All** | 40 | 100.0% | 0.88 | 0.88 | 0.88 | 94.8% | 95.0% | 147 | 246 |
 
 Sources: parser 20, ocr-parser 20
 

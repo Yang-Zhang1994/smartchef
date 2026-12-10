@@ -8,7 +8,7 @@
 
 We forced the LLM extraction stage to time out (`CAPTURE_FAULT=timeout`, `CAPTURE_LLM_TIMEOUT_MS=2000`) and uploaded one PDF and one photo from the eval fixtures. Both requests still returned a usable draft through the fallback chain: the PDF went to the rule-based parser and the photo to OCR + parser, with all 7 ingredients matched to the catalog. Users never saw an error.
 
-The traces showed a latency problem, though. Each timeout was followed by a retry that also timed out, so the user waited for **two** full timeouts plus a 500 ms backoff before the fallback started. At the default 20 s timeout, that is about **40.5 s** of spinner. We stopped retrying timeouts and lowered the default timeout to 15 s.
+The traces showed a latency problem, though. Each timeout was followed by a retry that also timed out, so the user waited for **two** full timeouts plus a 500 ms backoff before the fallback started (measured: 4.5 s of a 4.7 s request with a 2 s timeout). At the default 20 s timeout that works out to about **40.5 s** of spinner (computed, not measured). We stopped retrying timeouts and lowered the default timeout to 15 s.
 
 ## Setup
 
@@ -39,8 +39,11 @@ Photo, trace `660a07253807644c816cf0c172c9d1ab`, total 5.25 s: `capture.llm` 450
 ## Fix (commit `34c8a94`)
 
 - A timeout is no longer retried. 429, 5xx, network errors and invalid JSON still get one retry after 500 ms.
-- The default `CAPTURE_LLM_TIMEOUT_MS` went from 20000 to 15000, so the worst case before the fallback runs is about 15 s instead of about 40.5 s.
+- The default `CAPTURE_LLM_TIMEOUT_MS` went from 20000 to 15000. A timed-out model call now reaches the fallback after about 15 s instead of about 40.5 s (both computed from the defaults).
+- Not fixed: a slow error (a 5xx or bad JSON that arrives just before the timeout) is still retried, so the absolute worst case is about 15 + 0.5 + 15 ≈ 30.5 s. A total time budget for both attempts is a follow-up.
 - Covered by unit tests: `times out a hanging request without retrying` and `defaults to a 15 s timeout`.
+
+Also fixed after code review: a timeout while the response body was being read counted as bad JSON, which was retried and brought the double wait back. It now counts as a timeout.
 
 ## After the fix (same drill)
 
@@ -60,3 +63,5 @@ Photo, trace `660a07253807644c816cf0c172c9d1ab`, total 5.25 s: `capture.llm` 450
 
 - [ ] If capture ever goes live on Render: set an alert on the share of `capture.source` values that aren't `llm-*` (a jump means the model is failing).
 - [ ] Consider streaming a "still reading…" message to the UI after about 5 s.
+- [ ] Give the LLM stage one total time budget across both attempts, so a slow error can't double the wait either.
+- [ ] Keep the drill traces: these numbers come from Jaeger on a local run and weren't exported as an artifact.

@@ -8,13 +8,15 @@ Photo → LLM (vision) ──fail──→ tesseract OCR + parser ──fail─�
 ```
 
 - Every response includes `source` (`llm-text | llm-vision | parser | ocr-parser | manual`), `attempts` (stage, outcome, ms) and `traceId`.
-- LLM attempts time out after `CAPTURE_LLM_TIMEOUT_MS` (default 15000). A timeout isn't retried. 429, 5xx, network errors and invalid JSON get one retry after 500 ms.
+- LLM attempts time out after `CAPTURE_LLM_TIMEOUT_MS` (default 15000). A timeout isn't retried. 429, 5xx, network errors and invalid JSON get one retry after 500 ms. An empty draft from the model counts as a failure, so the fallbacks run.
+- PDF text extraction times out after 15 s and OCR after 30 s.
 - Nothing is saved until the user presses Save on the draft card.
 
 ## Settings (`api/.env`)
 
 | Variable | Default | Use |
 |---|---|---|
+| `CAPTURE_ENABLED` | on in dev, **off in production** | Mounts the route at all; the client also needs `VITE_CAPTURE_ENABLED=true` in a production build |
 | `ASSISTANT_MODE` | — | `mock` skips the LLM stage (parser/OCR only) |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | —, `gpt-4o-mini` | LLM stage |
 | `CAPTURE_LLM_ENABLED` | `true` | **Kill switch**: `false` skips the LLM stage without touching the assistant |
@@ -42,7 +44,7 @@ Paste a response's `traceId` into Jaeger's search. The spans are `capture.extrac
 | Most drafts say "Found by: recipe parser / text recognition" | `attempts` outcomes | `http_error` 401 → bad or expired key. 429 → quota or rate limit. `bad_json` → model or prompt change; run `npm run eval:capture -- --mode live` |
 | "Daily capture limit reached" | per-user counter | Expected at 20 a day; raise `CAPTURE_DAILY_LIMIT` or restart (counts are in memory) |
 | "Scanned PDF has no text layer" | `pdf.text_chars` on `capture.pdf_text` | Expected for image-only PDFs; ask the user to upload a photo instead |
-| Photo fallback very slow or out of memory | `capture.fallback` (ocr-parser) duration | First OCR loads the language data (about 1 s); on a 512 MB host, keep `CAPTURE_LLM_ENABLED=true` so OCR is rare |
+| Photo fallback very slow or out of memory | `capture.fallback` (ocr-parser) duration and outcome | OCR keeps a worker resident (about 235 MB measured on one 12 MP photo). Photos over 4096×4096 skip OCR, and OCR times out after 30 s and restarts the worker. On a 512 MB host, don't enable capture without a model key, so OCR stays rare |
 | 413 / 415 | — | Over 8 MB / not PDF, JPEG, PNG or WebP (checked by file bytes, not the name) |
 
 ## Checking quality after a change

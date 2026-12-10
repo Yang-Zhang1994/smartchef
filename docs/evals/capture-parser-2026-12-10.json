@@ -3,7 +3,7 @@
     "mode": "parser",
     "date": "2026-12-10",
     "model": null,
-    "commit": "be78a9b"
+    "commit": "b4bbad7"
   },
   "aggregate": {
     "overall": {
@@ -14,8 +14,8 @@
       "ingF1": 0.8807539682539683,
       "amountAcc": 0.9480952380952381,
       "instructionsAcc": 0.95,
-      "p50Ms": 100,
-      "p95Ms": 234
+      "p50Ms": 147,
+      "p95Ms": 246
     },
     "byType": {
       "pdf": {
@@ -37,8 +37,8 @@
         "ingF1": 0.8910714285714285,
         "amountAcc": 0.9690476190476189,
         "instructionsAcc": 1,
-        "p50Ms": 227,
-        "p95Ms": 346
+        "p50Ms": 230,
+        "p95Ms": 361
       },
       "image_degraded": {
         "n": 10,
@@ -48,7 +48,7 @@
         "ingF1": 0.6319444444444444,
         "amountAcc": 0.8233333333333335,
         "instructionsAcc": 0.8,
-        "p50Ms": 209,
+        "p50Ms": 211,
         "p95Ms": 229
       }
     },
@@ -62,7 +62,7 @@
       "id": "01",
       "type": "pdf",
       "source": "parser",
-      "ms": 100,
+      "ms": 147,
       "attempts": [
         {
           "stage": "llm-text",
@@ -72,7 +72,7 @@
         {
           "stage": "parser",
           "outcome": "ok",
-          "ms": 0
+          "ms": 1
         }
       ],
       "catalogMatchRate": 1,
@@ -147,7 +147,7 @@
         {
           "stage": "parser",
           "outcome": "ok",
-          "ms": 0
+          "ms": 1
         }
       ],
       "catalogMatchRate": 1,
@@ -281,7 +281,7 @@
       "id": "04",
       "type": "pdf",
       "source": "parser",
-      "ms": 1,
+      "ms": 2,
       "attempts": [
         {
           "stage": "llm-text",
@@ -731,7 +731,7 @@
       "id": "10",
       "type": "pdf",
       "source": "parser",
-      "ms": 1,
+      "ms": 2,
       "attempts": [
         {
           "stage": "llm-text",
@@ -806,7 +806,7 @@
       "id": "11",
       "type": "pdf",
       "source": "parser",
-      "ms": 0,
+      "ms": 1,
       "attempts": [
         {
           "stage": "llm-text",
@@ -881,7 +881,7 @@
       "id": "12",
       "type": "pdf",
       "source": "parser",
-      "ms": 0,
+      "ms": 1,
       "attempts": [
         {
           "stage": "llm-text",
@@ -956,7 +956,7 @@
       "id": "13",
       "type": "pdf",
       "source": "parser",
-      "ms": 1,
+      "ms": 0,
       "attempts": [
         {
           "stage": "llm-text",
@@ -1199,7 +1199,7 @@
       "id": "16",
       "type": "pdf",
       "source": "parser",
-      "ms": 1,
+      "ms": 0,
       "attempts": [
         {
           "stage": "llm-text",
@@ -1430,7 +1430,7 @@
       "id": "19",
       "type": "pdf",
       "source": "parser",
-      "ms": 0,
+      "ms": 1,
       "attempts": [
         {
           "stage": "llm-text",
@@ -1574,7 +1574,7 @@
       "id": "21",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 346,
+      "ms": 361,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -1584,7 +1584,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 346
+          "ms": 361
         }
       ],
       "catalogMatchRate": 1,
@@ -1643,7 +1643,7 @@
       "id": "22",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 211,
+      "ms": 212,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -1653,7 +1653,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 211
+          "ms": 212
         }
       ],
       "catalogMatchRate": 1,
@@ -1718,7 +1718,7 @@
       "id": "23",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 223,
+      "ms": 224,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -1728,7 +1728,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 223
+          "ms": 224
         }
       ],
       "catalogMatchRate": 0.8571428571428571,
@@ -1793,7 +1793,7 @@
       "id": "24",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 251,
+      "ms": 270,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -1803,7 +1803,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 251
+          "ms": 270
         }
       ],
       "catalogMatchRate": 1,
@@ -1874,7 +1874,7 @@
       "id": "25",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 234,
+      "ms": 246,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -1884,7 +1884,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 234
+          "ms": 246
         }
       ],
       "catalogMatchRate": 1,
@@ -1949,7 +1949,7 @@
       "id": "26",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 227,
+      "ms": 232,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -1959,7 +1959,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 227
+          "ms": 232
         }
       ],
       "catalogMatchRate": 0.8571428571428571,
@@ -2024,7 +2024,7 @@
       "id": "27",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 223,
+      "ms": 225,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2034,7 +2034,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 223
+          "ms": 225
         }
       ],
       "catalogMatchRate": 0.8571428571428571,
@@ -2099,7 +2099,7 @@
       "id": "28",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 234,
+      "ms": 236,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2109,7 +2109,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 234
+          "ms": 236
         }
       ],
       "catalogMatchRate": 0.875,
@@ -2180,7 +2180,7 @@
       "id": "29",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 231,
+      "ms": 230,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2190,7 +2190,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 231
+          "ms": 229
         }
       ],
       "catalogMatchRate": 1,
@@ -2255,7 +2255,7 @@
       "id": "30",
       "type": "image_clean",
       "source": "ocr-parser",
-      "ms": 209,
+      "ms": 210,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2265,7 +2265,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 209
+          "ms": 210
         }
       ],
       "catalogMatchRate": 1,
@@ -2555,7 +2555,7 @@
       "id": "34",
       "type": "image_degraded",
       "source": "ocr-parser",
-      "ms": 208,
+      "ms": 210,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2565,7 +2565,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 208
+          "ms": 210
         }
       ],
       "catalogMatchRate": 1,
@@ -2624,7 +2624,7 @@
       "id": "35",
       "type": "image_degraded",
       "source": "ocr-parser",
-      "ms": 215,
+      "ms": 212,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2634,7 +2634,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 215
+          "ms": 212
         }
       ],
       "catalogMatchRate": 1,
@@ -2705,7 +2705,7 @@
       "id": "36",
       "type": "image_degraded",
       "source": "ocr-parser",
-      "ms": 203,
+      "ms": 206,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2715,7 +2715,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 203
+          "ms": 206
         }
       ],
       "catalogMatchRate": 1,
@@ -2786,7 +2786,7 @@
       "id": "37",
       "type": "image_degraded",
       "source": "ocr-parser",
-      "ms": 209,
+      "ms": 212,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2796,7 +2796,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 209
+          "ms": 211
         }
       ],
       "catalogMatchRate": 1,
@@ -2861,7 +2861,7 @@
       "id": "38",
       "type": "image_degraded",
       "source": "ocr-parser",
-      "ms": 208,
+      "ms": 206,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2871,7 +2871,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 207
+          "ms": 205
         }
       ],
       "catalogMatchRate": 1,
@@ -2936,7 +2936,7 @@
       "id": "39",
       "type": "image_degraded",
       "source": "ocr-parser",
-      "ms": 210,
+      "ms": 211,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -2946,7 +2946,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 210
+          "ms": 211
         }
       ],
       "catalogMatchRate": 0.8571428571428571,
@@ -3011,7 +3011,7 @@
       "id": "40",
       "type": "image_degraded",
       "source": "ocr-parser",
-      "ms": 209,
+      "ms": 224,
       "attempts": [
         {
           "stage": "llm-vision",
@@ -3021,7 +3021,7 @@
         {
           "stage": "ocr-parser",
           "outcome": "ok",
-          "ms": 209
+          "ms": 224
         }
       ],
       "catalogMatchRate": 0.5454545454545454,

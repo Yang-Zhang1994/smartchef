@@ -76,8 +76,8 @@ Yang is applying to Intuit's Software Developer 1 role on the DataX team, which 
    - PDF text → Chat Completions with `response_format: json_schema` (strict).
    - Image → the same call with an `image_url` data-URL content part (vision).
    - Model: `OPENAI_MODEL` (default `gpt-4o-mini`). Temperature 0.
-   - Timeout via `AbortController`, `CAPTURE_LLM_TIMEOUT_MS` (default 20000).
-   - Retry **once** on timeout, HTTP 429/5xx, or JSON that fails validation, with a 500 ms backoff. No retry on 4xx other than 429.
+   - Timeout via `AbortController`, `CAPTURE_LLM_TIMEOUT_MS` (default 20000). *Changed after the drill: default 15000.*
+   - Retry **once** on timeout, HTTP 429/5xx, or JSON that fails validation, with a 500 ms backoff. No retry on 4xx other than 429. *Changed after the drill: timeouts are no longer retried (see docs/ops/postmortem-2026-12-capture-llm-timeout-drill.md).*
 4. **Fallbacks** when the LLM stage fails or is disabled:
    - PDF → **rule-based parser** over the text: title = first non-empty line; sections are found by headings (Ingredients / Instructions / Method / Directions / Steps); ingredient lines are split into amount + name with a quantity/unit regex.
    - Image → **OCR** (`tesseract.js`, lazy-loaded, English) → the same parser → `ocr-parser`.

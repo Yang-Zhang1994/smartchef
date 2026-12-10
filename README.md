@@ -38,7 +38,7 @@ Deployment and database maintenance notes: **[docs/deployment.md](docs/deploymen
 - Recipe detail, create, edit, and delete (own recipes only)  
 - **Ingredient search** — returns recipes that contain **all** selected items (AND match), with optional Spoonacular suggestions  
 - **Ask SmartChef** — natural-language questions via LLM tool calling (`search_recipes_by_text`, `match_recipes_by_ingredients`); mock mode works without an API key  
-- **Add a recipe from a photo or PDF** (signed in) — the AI extracts title, ingredients and steps into an editable card; you fix anything and save. Falls back from the model to a rule-based parser (PDF) or OCR (photo), then to manual entry, so an upload never dead-ends. Measured by an eval suite, traced with OpenTelemetry — see [Recipe capture](#recipe-capture)  
+- **Add a recipe from a photo or PDF** (signed in; local development only for now) — the AI extracts title, ingredients and steps into an editable card; you fix anything and save. Falls back from the model to a rule-based parser (PDF) or OCR (photo), then to manual entry, so an upload never dead-ends. Measured by an eval suite, traced with OpenTelemetry — see [Recipe capture](#recipe-capture)  
 - Light / dark theme (persisted locally; respects system preference on first visit)  
 - **Admin:** manage the shared ingredient catalog  
 
@@ -60,6 +60,8 @@ Deployment and database maintenance notes: **[docs/deployment.md](docs/deploymen
 ## Recipe capture
 
 `POST /api/capture/extract` turns a photo or PDF into a draft. Nothing is saved until you press **Save recipe**.
+
+> **Local only for now.** The route and the card are on in local development and **off on the live demo**; enabling them on a deploy takes `CAPTURE_ENABLED=true` on the API and `VITE_CAPTURE_ENABLED=true` on the client.
 
 | Piece | Where |
 |---|---|
