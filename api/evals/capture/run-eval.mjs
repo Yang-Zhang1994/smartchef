@@ -16,6 +16,7 @@ import { ocrImage, shutdownOcr } from "../../src/lib/capture/ocr.js";
 import { resolveLLMConfig } from "../../src/routes/capture.js";
 import { PANTRY_INGREDIENTS } from "../../prisma/seed-recipes-data.js";
 import { aggregate, scoreDocument } from "./score.js";
+import { reportProvenance } from "./provenance.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(here, "fixtures");
@@ -134,13 +135,8 @@ async function main() {
   await shutdownOcr();
   const agg = aggregate(rows);
   const date = new Date().toISOString().slice(0, 10);
-  let commit = "unknown";
-  try {
-    const { execSync } = await import("node:child_process");
-    commit = execSync("git rev-parse --short HEAD", { cwd: here }).toString().trim();
-  } catch {
-    /* not a git checkout */
-  }
+  const { commit, dirty } = reportProvenance();
+  if (dirty) console.warn("WARNING: uncommitted changes — this report is marked -dirty and shouldn't be cited.");
   const meta = { mode, date, model: llm?.model ?? null, commit };
 
   fs.mkdirSync(REPORT_DIR, { recursive: true });
