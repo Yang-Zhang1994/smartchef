@@ -6,11 +6,22 @@ import { requireAuth as defaultRequireAuth } from "../middleware/auth.js";
 import { detectFileType } from "../lib/capture/detect.js";
 import { runCapturePipeline } from "../lib/capture/pipeline.js";
 import { extractPdfText } from "../lib/capture/pdfText.js";
-import { ocrImage } from "../lib/capture/ocr.js";
+import { ocrImage, shutdownOcr } from "../lib/capture/ocr.js";
 import { currentTraceId } from "../lib/tracing.js";
 
 const MAX_BYTES = 8 * 1024 * 1024;
 const FAULTS = new Set(["timeout", "bad_json", "http_500"]);
+
+/**
+ * Whether to mount capture at all. Off in production unless CAPTURE_ENABLED=true, so the public
+ * deploy (no key, 512 MB) never runs OCR for strangers by accident.
+ */
+export function captureEnabled(env = process.env) {
+  const flag = String(env.CAPTURE_ENABLED || "").toLowerCase();
+  if (flag === "true") return true;
+  if (flag === "false") return false;
+  return env.NODE_ENV !== "production";
+}
 
 /**
  * LLM settings for capture, or null when the LLM stage should be skipped
@@ -58,7 +69,8 @@ function createDailyLimiter(limit, now) {
  * }} [opts]
  */
 export function createCaptureRouter({
-  runPipeline = (buf, opts) => runCapturePipeline(buf, { ...opts, deps: { extractPdfText, ocrImage } }),
+  runPipeline = (buf, opts) =>
+    runCapturePipeline(buf, { ...opts, deps: { extractPdfText, ocrImage, resetOcr: shutdownOcr } }),
   loadCatalog = () => prisma.ingredient.findMany({ select: { id: true, name: true } }),
   resolveLLMConfig: resolveLLM = () => resolveLLMConfig(),
   requireAuth = defaultRequireAuth,

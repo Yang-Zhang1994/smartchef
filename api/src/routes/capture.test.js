@@ -1,7 +1,7 @@
 import express from "express";
 import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
-import { createCaptureRouter, resolveLLMConfig } from "./capture.js";
+import { captureEnabled, createCaptureRouter, resolveLLMConfig } from "./capture.js";
 
 const PDF = Buffer.from("%PDF-1.7 fake bytes");
 
@@ -122,5 +122,17 @@ describe("resolveLLMConfig", () => {
   it("ignores CAPTURE_FAULT in production and unknown fault names", () => {
     expect(resolveLLMConfig({ OPENAI_API_KEY: "k", CAPTURE_FAULT: "timeout", NODE_ENV: "production" }).fault).toBeNull();
     expect(resolveLLMConfig({ OPENAI_API_KEY: "k", CAPTURE_FAULT: "meteor" }).fault).toBeNull();
+  });
+});
+
+describe("captureEnabled (review I1: public deploy stays off unless opted in)", () => {
+  it("is off in production by default and on when explicitly enabled", () => {
+    expect(captureEnabled({ NODE_ENV: "production" })).toBe(false);
+    expect(captureEnabled({ NODE_ENV: "production", CAPTURE_ENABLED: "true" })).toBe(true);
+  });
+
+  it("is on in development unless disabled", () => {
+    expect(captureEnabled({})).toBe(true);
+    expect(captureEnabled({ CAPTURE_ENABLED: "false" })).toBe(false);
   });
 });

@@ -30,8 +30,14 @@ async function getWorker() {
 /** @param {Buffer} buf @returns {Promise<string>} */
 export async function ocrImage(buf) {
   const worker = await getWorker();
-  const { data } = await worker.recognize(buf);
-  return data.text || "";
+  try {
+    const { data } = await worker.recognize(buf);
+    return data.text || "";
+  } catch (e) {
+    // A failed recognize can leave the worker unusable; start fresh next time.
+    await shutdownOcr();
+    throw e;
+  }
 }
 
 /** For scripts (evals) so the process can exit. */

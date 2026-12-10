@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectFileType, imageMime } from "./detect.js";
+import { detectFileType, imageDimensions, imageMime } from "./detect.js";
 import { parseRecipeText } from "./parser.js";
 import { matchIngredients, normalizeName } from "./matcher.js";
 import { validateDraft } from "./validate.js";
@@ -27,6 +27,31 @@ describe("detectFileType", () => {
     expect(imageMime(JPEG)).toBe("image/jpeg");
     expect(imageMime(WEBP)).toBe("image/webp");
     expect(imageMime(PDF)).toBeNull();
+  });
+});
+
+describe("imageDimensions", () => {
+  it("reads PNG width and height from the IHDR chunk", () => {
+    const png = Buffer.alloc(33);
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png, 0);
+    png.writeUInt32BE(13, 8);
+    png.write("IHDR", 12, "ascii");
+    png.writeUInt32BE(5000, 16);
+    png.writeUInt32BE(3000, 20);
+    expect(imageDimensions(png)).toEqual({ width: 5000, height: 3000 });
+  });
+
+  it("reads JPEG size from the SOF0 segment", () => {
+    const jpeg = Buffer.from([
+      0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0x00, 0x00,
+      0xff, 0xc0, 0x00, 0x11, 0x08, 0x0b, 0xb8, 0x0f, 0xa0, 0x03,
+    ]);
+    expect(imageDimensions(jpeg)).toEqual({ width: 4000, height: 3000 });
+  });
+
+  it("returns null when the size can't be read", () => {
+    expect(imageDimensions(Buffer.from("%PDF-1.7"))).toBeNull();
+    expect(imageDimensions(Buffer.from([0xff, 0xd8, 0xff]))).toBeNull();
   });
 });
 

@@ -121,6 +121,38 @@ describe("RecipeCapture", () => {
     expect(eventNames()).toContain("capture_discarded");
   });
 
+  it("keeps the file picker free of capture so phones can choose PDFs and gallery photos (review I3)", () => {
+    renderCapture();
+    expect(screen.getByLabelText(/choose a photo or pdf/i)).not.toHaveAttribute("capture");
+    const camera = screen.getByLabelText(/take a photo/i);
+    expect(camera).toHaveAttribute("capture", "environment");
+    expect(camera).toHaveAttribute("accept", "image/*");
+  });
+
+  it("lets the user add ingredients by hand on a manual card (review I4)", async () => {
+    api.uploadCapture.mockResolvedValue({
+      ...RESPONSE,
+      source: "manual",
+      draft: { title: "", instructions: "", ingredients: [] },
+      warnings: ["We couldn't read this recipe automatically; please fill in the card."],
+    });
+    const user = userEvent.setup();
+    renderCapture();
+    await uploadFile(user);
+    expect(await screen.findByRole("link", { name: /full recipe form/i })).toHaveAttribute("href", "/recipes/new");
+    await user.type(screen.getByLabelText(/^title$/i), "Toast");
+    await user.type(screen.getByLabelText(/^instructions$/i), "Toast the bread.");
+    await user.click(screen.getByRole("button", { name: /add ingredient/i }));
+    await user.type(screen.getByLabelText(/^ingredient name 1$/i), "bread");
+    await user.type(screen.getByLabelText(/^amount for ingredient 1$/i), "2 slices");
+    await user.click(screen.getByRole("button", { name: /save recipe/i }));
+    expect(api.createRecipe).toHaveBeenCalledWith({
+      title: "Toast",
+      instructions: "Toast the bread.\n\nOther ingredients: 2 slices bread",
+      ingredients: [],
+    });
+  });
+
   it("shows an alert when the upload fails", async () => {
     api.uploadCapture.mockRejectedValue(new Error("File is larger than 8 MB"));
     const user = userEvent.setup();

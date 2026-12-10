@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { createRecipe, uploadCapture } from "../api.js";
 import { trackEvent } from "../lib/analytics.js";
 import { draftToRecipePayload } from "../lib/captureDraft.js";
@@ -94,6 +94,17 @@ export default function RecipeCapture() {
     }));
   }
 
+  function addIngredient() {
+    markEdited("ingredients");
+    setDraft((d) => ({
+      ...d,
+      ingredients: [
+        ...d.ingredients,
+        { key: `new-${Date.now()}-${d.ingredients.length}`, name: "", amount: "", ingredientId: null, matched: false, isNew: true },
+      ],
+    }));
+  }
+
   function removeIngredient(key) {
     markEdited("ingredients");
     setDraft((d) => ({ ...d, ingredients: d.ingredients.filter((l) => l.key !== key) }));
@@ -148,11 +159,22 @@ export default function RecipeCapture() {
             className="capture-drop__input"
             type="file"
             accept="image/*,application/pdf"
+            disabled={busy}
+            onChange={(e) => handleFile(e.target.files?.[0])}
+          />
+          <label htmlFor="capture-camera" className="btn btn-secondary btn--sm capture-drop__camera">
+            Take a photo
+          </label>
+          <input
+            id="capture-camera"
+            className="capture-drop__camera-input"
+            type="file"
+            accept="image/*"
             capture="environment"
             disabled={busy}
             onChange={(e) => handleFile(e.target.files?.[0])}
           />
-          <p className="text-muted capture-drop__hint">PDF, JPEG, PNG or WebP, up to 8 MB. On a phone this opens the camera.</p>
+          <p className="text-muted capture-drop__hint">PDF, JPEG, PNG or WebP, up to 8 MB.</p>
         </div>
       ) : null}
 
@@ -172,6 +194,11 @@ export default function RecipeCapture() {
       {draft ? (
         <form className="capture-card" onSubmit={onSave}>
           <p className="capture-card__source">Found by: {SOURCE_LABELS[result?.source] || result?.source}</p>
+          {result?.source === "manual" ? (
+            <p className="text-muted">
+              Prefer the catalog picker? <Link to="/recipes/new">Open the full recipe form</Link>.
+            </p>
+          ) : null}
           {result?.warnings?.length ? (
             <ul className="capture-card__warnings">
               {result.warnings.map((w) => (
@@ -188,32 +215,48 @@ export default function RecipeCapture() {
           <fieldset className="capture-card__ingredients">
             <legend>Ingredients</legend>
             {draft.ingredients.length === 0 ? <p className="text-muted">No ingredients found.</p> : null}
-            {draft.ingredients.map((l) => (
+            {draft.ingredients.map((l, i) => (
               <div key={l.key} className="capture-line">
                 <input
-                  aria-label={`Amount for ${l.name}`}
+                  aria-label={l.isNew ? `Amount for ingredient ${i + 1}` : `Amount for ${l.name}`}
                   className="capture-line__amount"
                   value={l.amount}
                   onChange={(e) => updateIngredient(l.key, { amount: e.target.value })}
                 />
-                <span className="capture-line__name">
-                  {l.name}{" "}
-                  {l.matched ? (
-                    <span className="capture-line__ok" aria-label="in catalog">✓</span>
-                  ) : (
-                    <span className="capture-line__warn">⚠ not in catalog — kept in instructions</span>
-                  )}
-                </span>
+                {l.isNew ? (
+                  <input
+                    aria-label={`Ingredient name ${i + 1}`}
+                    className="capture-line__name"
+                    value={l.name}
+                    placeholder="ingredient"
+                    onChange={(e) => updateIngredient(l.key, { name: e.target.value })}
+                  />
+                ) : (
+                  <span className="capture-line__name">
+                    {l.name}{" "}
+                    {l.matched ? (
+                      <span className="capture-line__ok" aria-label="in catalog">✓</span>
+                    ) : (
+                      <span className="capture-line__warn">⚠ not in catalog — kept in instructions</span>
+                    )}
+                  </span>
+                )}
                 <button
                   type="button"
                   className="btn btn-secondary btn--sm"
-                  aria-label={`Remove ${l.name}`}
+                  aria-label={`Remove ${l.name || `ingredient ${i + 1}`}`}
                   onClick={() => removeIngredient(l.key)}
                 >
                   ×
                 </button>
               </div>
             ))}
+            <button type="button" className="btn btn-secondary btn--sm" onClick={addIngredient}>
+              Add ingredient
+            </button>
+            {draft.ingredients.some((l) => l.isNew) ? (
+              <p className="text-muted capture-card__note">Added ingredients are saved in the instructions.</p>
+            ) : null}
           </fieldset>
 
           <div className="form-group">

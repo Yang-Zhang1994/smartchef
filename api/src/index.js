@@ -10,7 +10,7 @@ import adminRoutes from "./routes/admin.js";
 import spoonacularRoutes from "./routes/spoonacular.js";
 import assistantRoutes from "./routes/assistant.js";
 import analyticsRoutes from "./routes/analytics.js";
-import captureRoutes from "./routes/capture.js";
+import captureRoutes, { captureEnabled } from "./routes/capture.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 4000;
@@ -50,7 +50,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/external/spoonacular", spoonacularRoutes);
 app.use("/api/assistant", assistantRoutes);
 app.use("/api/analytics", analyticsRoutes);
-app.use("/api/capture", captureRoutes);
+if (captureEnabled()) app.use("/api/capture", captureRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

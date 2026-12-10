@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { runCapturePipeline, SCANNED_PDF_WARNING } from "./pipeline.js";
+import { LARGE_PHOTO_WARNING, runCapturePipeline, SCANNED_PDF_WARNING } from "./pipeline.js";
 
 const PDF = Buffer.from("%PDF-1.7 fake");
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -112,6 +112,42 @@ describe("runCapturePipeline", () => {
     expect(d.extractWithLLM).not.toHaveBeenCalled();
     expect(res.source).toBe("parser");
     expect(res.attempts[0]).toEqual({ stage: "llm-text", outcome: "skipped", ms: 0 });
+  });
+
+  it("does not OCR photos above the pixel cap (review I1)", async () => {
+    const big = Buffer.alloc(33);
+    PNG.copy(big, 0);
+    big.writeUInt32BE(13, 8);
+    big.write("IHDR", 12, "ascii");
+    big.writeUInt32BE(6000, 16);
+    big.writeUInt32BE(6000, 20);
+    const d = deps({ extractWithLLM: failedLLM });
+    const res = await runCapturePipeline(big, { catalog, llm, deps: d });
+    expect(d.ocrImage).not.toHaveBeenCalled();
+    expect(res.source).toBe("manual");
+    expect(res.warnings).toEqual([LARGE_PHOTO_WARNING]);
+    expect(res.attempts.at(-1)).toMatchObject({ stage: "ocr-parser", outcome: "skipped" });
+  });
+
+  it("times out a hung OCR call and ends in manual (review I1)", async () => {
+    const d = deps({ extractWithLLM: failedLLM, ocrImage: vi.fn(() => new Promise(() => {})) });
+    const res = await runCapturePipeline(PNG, { catalog, llm, deps: d, limits: { ocrTimeoutMs: 20 } });
+    expect(res.source).toBe("manual");
+    expect(res.attempts.at(-1)).toMatchObject({ stage: "ocr-parser", outcome: "timeout" });
+  });
+
+  it("times out a hung PDF text extraction (review I1)", async () => {
+    const d = deps({ extractPdfText: vi.fn(() => new Promise(() => {})) });
+    const res = await runCapturePipeline(PDF, { catalog, llm, deps: d, limits: { pdfTimeoutMs: 20 } });
+    expect(res.source).toBe("manual");
+    expect(d.extractWithLLM).not.toHaveBeenCalled();
+  });
+
+  it("routes PNG bytes as an image even when nothing else says so (review m8)", async () => {
+    const d = deps();
+    const res = await runCapturePipeline(PNG, { catalog, llm, deps: d });
+    expect(d.extractPdfText).not.toHaveBeenCalled();
+    expect(res.source).toBe("llm-vision");
   });
 
   it("rejects unsupported bytes", async () => {

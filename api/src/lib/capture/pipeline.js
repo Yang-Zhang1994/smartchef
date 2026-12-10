@@ -4,7 +4,7 @@
  *   Image: LLM (vision) → OCR + parser → manual
  * Every stage is recorded in `attempts` and wrapped in an OpenTelemetry span.
  */
-import { detectFileType, imageMime } from "./detect.js";
+import { detectFileType, imageDimensions, imageMime } from "./detect.js";
 import { parseRecipeText } from "./parser.js";
 import { matchIngredients } from "./matcher.js";
 import { validateDraft } from "./validate.js";
@@ -14,6 +14,26 @@ import { withSpan } from "../tracing.js";
 export const SCANNED_PDF_WARNING = "Scanned PDF has no text layer; please enter the recipe manually.";
 export const UNREADABLE_PDF_WARNING = "This PDF could not be read; please enter the recipe manually.";
 export const MANUAL_WARNING = "We couldn't read this recipe automatically; please fill in the card.";
+export const LARGE_PHOTO_WARNING = "This photo is too large to read offline; try a smaller photo or fill in the card.";
+
+const DEFAULT_LIMITS = {
+  ocrTimeoutMs: 30000,
+  pdfTimeoutMs: 15000,
+  // OCR decodes the whole image in memory; a 4096×4096 RGBA bitmap is already ~64 MB.
+  maxOcrPixels: 4096 * 4096,
+};
+
+class StageTimeout extends Error {}
+
+function withTimeout(promise, ms) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new StageTimeout(`timed out after ${ms} ms`)), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
 
 const MIN_PDF_TEXT_CHARS = 40;
 const EMPTY_DRAFT = { title: "", instructions: "", ingredients: [] };
@@ -51,18 +71,20 @@ async function runLLM(llm, deps, args, attempts) {
   });
 }
 
-async function runFallback(stage, attempts, produceText) {
+async function runFallback(stage, attempts, produceText, timeoutMs, onTimeout) {
   return withSpan("capture.fallback", { "capture.stage": stage }, async (span) => {
     const started = Date.now();
     try {
-      const draft = parsedOrNull(await produceText());
+      const draft = parsedOrNull(await withTimeout(Promise.resolve().then(produceText), timeoutMs));
       const outcome = draft ? "ok" : "empty";
       attempts.push({ stage, outcome, ms: Date.now() - started });
       span.setAttribute("capture.outcome", outcome);
       return draft;
     } catch (e) {
-      attempts.push({ stage, outcome: "error", ms: Date.now() - started });
-      span.setAttribute("capture.outcome", "error");
+      const outcome = e instanceof StageTimeout ? "timeout" : "error";
+      if (outcome === "timeout") await onTimeout?.();
+      attempts.push({ stage, outcome, ms: Date.now() - started });
+      span.setAttribute("capture.outcome", outcome);
       span.recordException(e);
       return null;
     }
@@ -75,11 +97,13 @@ async function runFallback(stage, attempts, produceText) {
  *   catalog: { id: number, name: string }[],
  *   llm: { enabled: boolean, apiKey: string, model: string, timeoutMs: number, fault: string | null } | null,
  *   deps: { extractPdfText: (b: Buffer) => Promise<string>, ocrImage: (b: Buffer) => Promise<string>,
- *           extractWithLLM?: Function, fetchImpl?: typeof fetch, sleep?: Function },
+ *           resetOcr?: () => Promise<void>, extractWithLLM?: Function, fetchImpl?: typeof fetch, sleep?: Function },
+ *   limits?: { ocrTimeoutMs?: number, pdfTimeoutMs?: number, maxOcrPixels?: number },
  * }} opts
  * @returns {Promise<{ draft: object, source: string, attempts: object[], warnings: string[] }>}
  */
-export async function runCapturePipeline(buf, { catalog, llm, deps }) {
+export async function runCapturePipeline(buf, { catalog, llm, deps, limits = {} }) {
+  const lim = { ...DEFAULT_LIMITS, ...limits };
   return withSpan("capture.extract", { "capture.bytes": buf.length }, async (root) => {
     const kind = await withSpan("capture.detect", {}, async (span) => {
       const k = detectFileType(buf);
@@ -102,7 +126,7 @@ export async function runCapturePipeline(buf, { catalog, llm, deps }) {
       let text = null;
       await withSpan("capture.pdf_text", {}, async (span) => {
         try {
-          text = await deps.extractPdfText(buf);
+          text = await withTimeout(Promise.resolve().then(() => deps.extractPdfText(buf)), lim.pdfTimeoutMs);
           span.setAttribute("pdf.text_chars", text.replace(/\s/g, "").length);
         } catch (e) {
           span.recordException(e);
@@ -116,7 +140,7 @@ export async function runCapturePipeline(buf, { catalog, llm, deps }) {
         draft = await runLLM(llm, deps, { kind: "text", text }, attempts);
         if (draft) source = "llm-text";
         else {
-          draft = await runFallback("parser", attempts, async () => text);
+          draft = await runFallback("parser", attempts, async () => text, lim.pdfTimeoutMs);
           if (draft) source = "parser";
         }
       }
@@ -125,8 +149,14 @@ export async function runCapturePipeline(buf, { catalog, llm, deps }) {
       draft = await runLLM(llm, deps, { kind: "image", imageDataUrl }, attempts);
       if (draft) source = "llm-vision";
       else {
-        draft = await runFallback("ocr-parser", attempts, () => deps.ocrImage(buf));
-        if (draft) source = "ocr-parser";
+        const size = imageDimensions(buf);
+        if (size && size.width * size.height > lim.maxOcrPixels) {
+          attempts.push({ stage: "ocr-parser", outcome: "skipped", ms: 0 });
+          warnings.push(LARGE_PHOTO_WARNING);
+        } else {
+          draft = await runFallback("ocr-parser", attempts, () => deps.ocrImage(buf), lim.ocrTimeoutMs, deps.resetOcr);
+          if (draft) source = "ocr-parser";
+        }
       }
     }
 

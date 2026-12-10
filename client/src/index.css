@@ -1093,3 +1093,22 @@ textarea:focus-visible {
   font-size: 0.85rem;
   color: var(--warning, #9a6700);
 }
+
+.capture-drop__camera {
+  display: inline-block;
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+.capture-drop__camera-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.capture-card__note {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+}

@@ -5,6 +5,9 @@ import { trackEvent } from "../lib/analytics.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import RecipeCapture from "./RecipeCapture.jsx";
 
+// Capture is local-only until it's deliberately enabled for a deploy (needs the API's CAPTURE_ENABLED too).
+const CAPTURE_ON = () => Boolean(import.meta.env.DEV) || import.meta.env.VITE_CAPTURE_ENABLED === "true";
+
 const TOOL_LABELS = {
   search_recipes_by_text: "AI search by dish keyword",
   match_recipes_by_ingredients: "AI search by pantry ingredients",
@@ -128,7 +131,7 @@ export default function RecipeAssistantAsk({ seedMessage = "" }) {
           ) : null}
         </div>
       ) : null}
-      {user ? (
+      {!CAPTURE_ON() ? null : user ? (
         <RecipeCapture />
       ) : (
         <p className="text-muted capture__divider">
