@@ -66,12 +66,29 @@ describe("extractWithLLM", () => {
     expect(res.attempts.map((a) => a.outcome)).toEqual(["http_error"]);
   });
 
-  it("times out a hanging request and retries once", async () => {
-    const { calls, fetchImpl } = scripted("hang");
+  it("times out a hanging request without retrying (drill finding: two timeouts doubled the wait)", async () => {
+    const { calls, fetchImpl } = scripted("hang", reply(GOOD));
     const res = await extractWithLLM({ ...base, fetchImpl, timeoutMs: 10 });
-    expect(calls).toHaveLength(2);
-    expect(res.attempts.map((a) => a.outcome)).toEqual(["timeout", "timeout"]);
+    expect(calls).toHaveLength(1);
+    expect(res.attempts.map((a) => a.outcome)).toEqual(["timeout"]);
     expect(res.draft).toBeNull();
+  });
+
+  it("defaults to a 15 s timeout", async () => {
+    let seen = null;
+    const realSetTimeout = globalThis.setTimeout;
+    globalThis.setTimeout = (fn, ms, ...rest) => {
+      if (seen == null) seen = ms;
+      return realSetTimeout(fn, 0, ...rest);
+    };
+    try {
+      const { fetchImpl } = scripted("hang");
+      const { timeoutMs, ...rest } = base;
+      await extractWithLLM({ ...rest, fetchImpl });
+    } finally {
+      globalThis.setTimeout = realSetTimeout;
+    }
+    expect(seen).toBe(15000);
   });
 
   it("treats valid JSON with the wrong shape as bad_json", async () => {
@@ -97,7 +114,7 @@ describe("extractWithLLM", () => {
     const http = await extractWithLLM({ ...base, fetchImpl, fault: "http_500" });
     expect(http.attempts.map((a) => a.outcome)).toEqual(["http_error", "http_error"]);
     const slow = await extractWithLLM({ ...base, fetchImpl, fault: "timeout", timeoutMs: 5 });
-    expect(slow.attempts.map((a) => a.outcome)).toEqual(["timeout", "timeout"]);
+    expect(slow.attempts.map((a) => a.outcome)).toEqual(["timeout"]);
     expect(calls).toHaveLength(0);
   });
 

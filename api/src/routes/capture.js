@@ -28,7 +28,7 @@ export function resolveLLMConfig(env = process.env) {
     enabled: true,
     apiKey,
     model: env.OPENAI_MODEL || "gpt-4o-mini",
-    timeoutMs: Number.isFinite(timeout) && timeout > 0 ? timeout : 20000,
+    timeoutMs: Number.isFinite(timeout) && timeout > 0 ? timeout : 15000,
     fault,
   };
 }

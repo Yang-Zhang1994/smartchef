@@ -1,7 +1,8 @@
 /**
  * LLM extraction stage: recipe text or photo → draft JSON.
- * One timeout per attempt, one retry on timeout / 429 / 5xx / invalid JSON. Never throws —
- * callers read `attempts` to decide on fallbacks.
+ * One timeout per attempt, one retry on 429 / 5xx / network error / invalid JSON. A timeout is not
+ * retried: the 2026-12 drill showed a retry doubled the wait before the fallback ran.
+ * Never throws — callers read `attempts` to decide on fallbacks.
  */
 import { validateDraft } from "./validate.js";
 
@@ -94,7 +95,7 @@ async function attemptOnce({ body, apiKey, fetchImpl, timeoutMs }) {
 }
 
 function retryable({ outcome, status }) {
-  if (outcome === "timeout" || outcome === "bad_json") return true;
+  if (outcome === "bad_json") return true;
   if (outcome !== "http_error") return false;
   return status == null || status === 429 || status >= 500;
 }
@@ -114,7 +115,7 @@ export async function extractWithLLM({
   apiKey,
   model,
   fetchImpl = fetch,
-  timeoutMs = 20000,
+  timeoutMs = 15000,
   fault = null,
   sleep = defaultSleep,
   onAttempt,

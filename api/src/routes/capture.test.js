@@ -114,7 +114,7 @@ describe("resolveLLMConfig", () => {
       enabled: true,
       apiKey: "k",
       model: "gpt-4o-mini",
-      timeoutMs: 20000,
+      timeoutMs: 15000,
       fault: null,
     });
   });
