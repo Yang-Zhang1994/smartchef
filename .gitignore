@@ -43,3 +43,4 @@ api/prisma/*.db-journal
 
 .vercel
 .env*
+.superpowers/
