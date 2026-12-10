@@ -989,3 +989,107 @@ textarea:focus-visible {
     min-height: 2.5rem;
   }
 }
+
+/* Recipe capture (photo / PDF → draft card) */
+.capture {
+  margin-top: 1.25rem;
+}
+
+.capture__divider {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.capture-drop {
+  border: 2px dashed var(--border, #c9c9c9);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.capture-drop--active {
+  border-color: var(--accent, #2f6f4f);
+  background: var(--surface-hover, rgba(47, 111, 79, 0.06));
+}
+
+.capture-drop__label {
+  cursor: pointer;
+}
+
+.capture-drop__link {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.capture-drop__input {
+  display: block;
+  margin: 0.75rem auto 0;
+  max-width: 100%;
+}
+
+.capture-drop__hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+}
+
+.capture-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.capture-progress progress {
+  flex: 1;
+}
+
+.capture-card {
+  border: 1px solid var(--border, #c9c9c9);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-top: 0.75rem;
+}
+
+.capture-card__source {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.capture-card__warnings {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.capture-card__ingredients {
+  border: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.capture-card__ingredients legend {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.capture-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.capture-line__amount {
+  width: 7.5rem;
+}
+
+.capture-line__name {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.capture-line__warn {
+  font-size: 0.85rem;
+  color: var(--warning, #9a6700);
+}

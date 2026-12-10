@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { askRecipeAssistant } from "../api.js";
 import { trackEvent } from "../lib/analytics.js";
+import { useAuth } from "../context/AuthContext.jsx";
+import RecipeCapture from "./RecipeCapture.jsx";
 
 const TOOL_LABELS = {
   search_recipes_by_text: "AI search by dish keyword",
@@ -16,6 +18,7 @@ const TOOL_LABELS = {
  * (search_recipes_by_text + match_recipes_by_ingredients).
  */
 export default function RecipeAssistantAsk({ seedMessage = "" }) {
+  const { user } = useAuth();
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -125,6 +128,13 @@ export default function RecipeAssistantAsk({ seedMessage = "" }) {
           ) : null}
         </div>
       ) : null}
+      {user ? (
+        <RecipeCapture />
+      ) : (
+        <p className="text-muted capture__divider">
+          <Link to="/login">Log in</Link> to add a recipe from a photo or PDF.
+        </p>
+      )}
     </section>
   );
 }

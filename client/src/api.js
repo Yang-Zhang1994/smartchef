@@ -82,6 +82,39 @@ export function createRecipe(payload) {
   });
 }
 
+/**
+ * Upload a photo or PDF for recipe capture. Uses XMLHttpRequest because fetch has no upload progress.
+ * @param {File} file
+ * @param {(percent: number) => void} [onProgress]
+ */
+export function uploadCapture(file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${API_BASE}/api/capture/extract`);
+    xhr.withCredentials = true;
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress?.(Math.round((e.loaded / e.total) * 100));
+    };
+    xhr.onload = () => {
+      let data = null;
+      try {
+        data = xhr.responseText ? JSON.parse(xhr.responseText) : null;
+      } catch {
+        data = { error: xhr.responseText };
+      }
+      if (xhr.status >= 200 && xhr.status < 300) return resolve(data);
+      const err = new Error(data?.error || `Upload failed (${xhr.status})`);
+      err.status = xhr.status;
+      reject(err);
+    };
+    xhr.onerror = () => reject(new Error("Network error while uploading"));
+    const form = new FormData();
+    form.append("file", file);
+    onProgress?.(0);
+    xhr.send(form);
+  });
+}
+
 export function updateRecipe(id, payload) {
   return apiFetch(`/api/recipes/${encodeURIComponent(String(id))}`, {
     method: "PUT",
