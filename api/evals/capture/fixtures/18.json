@@ -1,0 +1,41 @@
+{
+  "id": "18",
+  "type": "pdf",
+  "file": "18.pdf",
+  "title": "Teriyaki Chicken Bowl",
+  "ingredients": [
+    {
+      "name": "chicken breast",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "rice",
+      "amount": "200 g"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "ginger",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "honey",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "sesame oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "broccoli",
+      "amount": "1 cup"
+    }
+  ],
+  "instructions": "Simmer soy, honey, ginger, and garlic for teriyaki glaze.\nPan-sear chicken and steam broccoli.\nSlice chicken over rice and glaze generously."
+}

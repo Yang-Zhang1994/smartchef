@@ -1,0 +1,33 @@
+{
+  "id": "02",
+  "type": "pdf",
+  "file": "02.pdf",
+  "title": "Spaghetti Carbonara",
+  "ingredients": [
+    {
+      "name": "pasta",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "eggs",
+      "amount": "200 g"
+    },
+    {
+      "name": "parmesan cheese",
+      "amount": "1 lb"
+    },
+    {
+      "name": "bacon",
+      "amount": "2"
+    },
+    {
+      "name": "black pepper",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "salt",
+      "amount": "1 pinch"
+    }
+  ],
+  "instructions": "Cook pasta until al dente; crisp bacon in a pan.\nWhisk eggs with parmesan and pepper.\nToss hot pasta with bacon, then remove from heat and fold in egg mixture until silky."
+}

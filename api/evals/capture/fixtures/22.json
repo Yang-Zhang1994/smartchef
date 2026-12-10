@@ -1,0 +1,37 @@
+{
+  "id": "22",
+  "type": "image_clean",
+  "file": "22.png",
+  "title": "Pepper Steak Stir-Fry",
+  "ingredients": [
+    {
+      "name": "ground beef",
+      "amount": "3"
+    },
+    {
+      "name": "bell pepper",
+      "amount": "1 pinch"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "ginger",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "rice",
+      "amount": "200 g"
+    },
+    {
+      "name": "sesame oil",
+      "amount": "2 tbsp"
+    }
+  ],
+  "instructions": "Stir-fry beef with garlic and ginger.\nAdd bell pepper strips and soy sauce.\nServe over rice with sesame oil."
+}

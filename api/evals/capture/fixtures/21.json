@@ -1,0 +1,33 @@
+{
+  "id": "21",
+  "type": "image_clean",
+  "file": "21.png",
+  "title": "Ginger Scallion Noodles",
+  "ingredients": [
+    {
+      "name": "pasta",
+      "amount": "2"
+    },
+    {
+      "name": "ginger",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "sesame oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "1/2 cup"
+    }
+  ],
+  "instructions": "Cook noodles and drain.\nSauté ginger, garlic, and onion in sesame oil.\nToss noodles with soy sauce and aromatics."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "20",
+  "type": "pdf",
+  "file": "20.pdf",
+  "title": "Honey Garlic Chicken",
+  "ingredients": [
+    {
+      "name": "chicken breast",
+      "amount": "1 lb"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "honey",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "rice",
+      "amount": "250 ml"
+    },
+    {
+      "name": "ginger",
+      "amount": "2 tbsp"
+    }
+  ],
+  "instructions": "Sear chicken until golden.\nSimmer with honey, soy, garlic, and ginger until glossy.\nServe over rice."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "01",
+  "type": "pdf",
+  "file": "01.pdf",
+  "title": "Classic Margherita Pizza",
+  "ingredients": [
+    {
+      "name": "all-purpose flour",
+      "amount": "1 cup"
+    },
+    {
+      "name": "tomato",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "fresh basil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "olive oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "salt",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "cheddar cheese",
+      "amount": "1 can"
+    }
+  ],
+  "instructions": "Stretch dough with flour, brush with olive oil and minced garlic.\nTop with sliced tomato, torn basil, and cheese.\nBake at 475°F until the crust is golden, about 12 minutes."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "26",
+  "type": "image_clean",
+  "file": "26.png",
+  "title": "Stuffed Bell Peppers",
+  "ingredients": [
+    {
+      "name": "bell pepper",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "ground beef",
+      "amount": "200 g"
+    },
+    {
+      "name": "rice",
+      "amount": "1 lb"
+    },
+    {
+      "name": "tomato",
+      "amount": "2"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "3"
+    },
+    {
+      "name": "cheddar cheese",
+      "amount": "1 can"
+    },
+    {
+      "name": "paprika",
+      "amount": "1 tsp"
+    }
+  ],
+  "instructions": "Hollow peppers and blanch briefly.\nMix cooked rice, beef, tomato, and onion with paprika.\nStuff peppers, top with cheese, bake until tender."
+}

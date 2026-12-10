@@ -1,0 +1,202 @@
+[
+  {
+    "id": "01",
+    "type": "pdf",
+    "file": "01.pdf"
+  },
+  {
+    "id": "02",
+    "type": "pdf",
+    "file": "02.pdf"
+  },
+  {
+    "id": "03",
+    "type": "pdf",
+    "file": "03.pdf"
+  },
+  {
+    "id": "04",
+    "type": "pdf",
+    "file": "04.pdf"
+  },
+  {
+    "id": "05",
+    "type": "pdf",
+    "file": "05.pdf"
+  },
+  {
+    "id": "06",
+    "type": "pdf",
+    "file": "06.pdf"
+  },
+  {
+    "id": "07",
+    "type": "pdf",
+    "file": "07.pdf"
+  },
+  {
+    "id": "08",
+    "type": "pdf",
+    "file": "08.pdf"
+  },
+  {
+    "id": "09",
+    "type": "pdf",
+    "file": "09.pdf"
+  },
+  {
+    "id": "10",
+    "type": "pdf",
+    "file": "10.pdf"
+  },
+  {
+    "id": "11",
+    "type": "pdf",
+    "file": "11.pdf"
+  },
+  {
+    "id": "12",
+    "type": "pdf",
+    "file": "12.pdf"
+  },
+  {
+    "id": "13",
+    "type": "pdf",
+    "file": "13.pdf"
+  },
+  {
+    "id": "14",
+    "type": "pdf",
+    "file": "14.pdf"
+  },
+  {
+    "id": "15",
+    "type": "pdf",
+    "file": "15.pdf"
+  },
+  {
+    "id": "16",
+    "type": "pdf",
+    "file": "16.pdf"
+  },
+  {
+    "id": "17",
+    "type": "pdf",
+    "file": "17.pdf"
+  },
+  {
+    "id": "18",
+    "type": "pdf",
+    "file": "18.pdf"
+  },
+  {
+    "id": "19",
+    "type": "pdf",
+    "file": "19.pdf"
+  },
+  {
+    "id": "20",
+    "type": "pdf",
+    "file": "20.pdf"
+  },
+  {
+    "id": "21",
+    "type": "image_clean",
+    "file": "21.png"
+  },
+  {
+    "id": "22",
+    "type": "image_clean",
+    "file": "22.png"
+  },
+  {
+    "id": "23",
+    "type": "image_clean",
+    "file": "23.png"
+  },
+  {
+    "id": "24",
+    "type": "image_clean",
+    "file": "24.png"
+  },
+  {
+    "id": "25",
+    "type": "image_clean",
+    "file": "25.png"
+  },
+  {
+    "id": "26",
+    "type": "image_clean",
+    "file": "26.png"
+  },
+  {
+    "id": "27",
+    "type": "image_clean",
+    "file": "27.png"
+  },
+  {
+    "id": "28",
+    "type": "image_clean",
+    "file": "28.png"
+  },
+  {
+    "id": "29",
+    "type": "image_clean",
+    "file": "29.png"
+  },
+  {
+    "id": "30",
+    "type": "image_clean",
+    "file": "30.png"
+  },
+  {
+    "id": "31",
+    "type": "image_degraded",
+    "file": "31.png"
+  },
+  {
+    "id": "32",
+    "type": "image_degraded",
+    "file": "32.png"
+  },
+  {
+    "id": "33",
+    "type": "image_degraded",
+    "file": "33.png"
+  },
+  {
+    "id": "34",
+    "type": "image_degraded",
+    "file": "34.png"
+  },
+  {
+    "id": "35",
+    "type": "image_degraded",
+    "file": "35.png"
+  },
+  {
+    "id": "36",
+    "type": "image_degraded",
+    "file": "36.png"
+  },
+  {
+    "id": "37",
+    "type": "image_degraded",
+    "file": "37.png"
+  },
+  {
+    "id": "38",
+    "type": "image_degraded",
+    "file": "38.png"
+  },
+  {
+    "id": "39",
+    "type": "image_degraded",
+    "file": "39.png"
+  },
+  {
+    "id": "40",
+    "type": "image_degraded",
+    "file": "40.png"
+  }
+]

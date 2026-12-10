@@ -1,0 +1,41 @@
+{
+  "id": "15",
+  "type": "pdf",
+  "file": "15.pdf",
+  "title": "Korean Bibimbap Bowl",
+  "ingredients": [
+    {
+      "name": "rice",
+      "amount": "1 can"
+    },
+    {
+      "name": "eggs",
+      "amount": "250 ml"
+    },
+    {
+      "name": "spinach",
+      "amount": "1 cup"
+    },
+    {
+      "name": "carrot",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "sesame oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "ground beef",
+      "amount": "3"
+    }
+  ],
+  "instructions": "Arrange rice with sautéed beef, spinach, and carrot.\nFry an egg sunny-side up for the top.\nDrizzle soy sauce and sesame oil before mixing."
+}

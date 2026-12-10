@@ -1,0 +1,37 @@
+{
+  "id": "03",
+  "type": "pdf",
+  "file": "03.pdf",
+  "title": "Tomato Basil Soup",
+  "ingredients": [
+    {
+      "name": "tomato",
+      "amount": "200 g"
+    },
+    {
+      "name": "fresh basil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "olive oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "1 can"
+    },
+    {
+      "name": "vegetable stock",
+      "amount": "250 ml"
+    },
+    {
+      "name": "heavy cream",
+      "amount": "1 cup"
+    }
+  ],
+  "instructions": "Sauté onion and garlic in olive oil until soft.\nAdd tomato and stock; simmer 20 minutes.\nBlend smooth, stir in cream and basil, season with salt."
+}

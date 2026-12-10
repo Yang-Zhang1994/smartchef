@@ -1,0 +1,33 @@
+{
+  "id": "34",
+  "type": "image_degraded",
+  "file": "34.png",
+  "title": "Crispy Fish Tacos",
+  "ingredients": [
+    {
+      "name": "salmon fillet",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "spinach",
+      "amount": "200 g"
+    },
+    {
+      "name": "lime",
+      "amount": "1 lb"
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "hot sauce",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "plain yogurt",
+      "amount": "1 can"
+    }
+  ],
+  "instructions": "Season salmon and pan-sear until crisp.\nShred spinach for a quick slaw with lime and cilantro.\nServe with yogurt and hot sauce."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "27",
+  "type": "image_clean",
+  "file": "27.png",
+  "title": "Falafel Rice Bowls",
+  "ingredients": [
+    {
+      "name": "chickpeas",
+      "amount": "200 g"
+    },
+    {
+      "name": "rice",
+      "amount": "1 lb"
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "lime",
+      "amount": "3"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "ground cumin",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "plain yogurt",
+      "amount": "1 cup"
+    }
+  ],
+  "instructions": "Mash chickpeas with garlic, cumin, and herbs; form patties and bake.\nServe over rice with yogurt and lime.\nGarnish with cilantro."
+}

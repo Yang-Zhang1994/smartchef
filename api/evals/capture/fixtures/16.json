@@ -1,0 +1,37 @@
+{
+  "id": "16",
+  "type": "pdf",
+  "file": "16.pdf",
+  "title": "Miso-Glazed Eggplant",
+  "ingredients": [
+    {
+      "name": "eggplant",
+      "amount": "250 ml"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "ginger",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "sesame oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "honey",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "rice",
+      "amount": "3"
+    }
+  ],
+  "instructions": "Roast eggplant halves until soft.\nBrush with soy, ginger, garlic, honey glaze.\nServe over rice with sesame oil."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "40",
+  "type": "image_degraded",
+  "file": "40.png",
+  "title": "Lentil Tomato Soup",
+  "ingredients": [
+    {
+      "name": "red lentils",
+      "amount": "250 ml"
+    },
+    {
+      "name": "tomato",
+      "amount": "1 cup"
+    },
+    {
+      "name": "carrot",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "200 g"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "vegetable stock",
+      "amount": "2"
+    },
+    {
+      "name": "ground cumin",
+      "amount": "1 tsp"
+    }
+  ],
+  "instructions": "Sauté onion, carrot, and garlic.\nAdd lentils, tomato, stock, and cumin.\nSimmer until lentils break down."
+}

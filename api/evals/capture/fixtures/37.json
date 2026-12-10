@@ -1,0 +1,37 @@
+{
+  "id": "37",
+  "type": "image_degraded",
+  "file": "37.png",
+  "title": "Mediterranean Chickpea Bowl",
+  "ingredients": [
+    {
+      "name": "chickpeas",
+      "amount": "2"
+    },
+    {
+      "name": "tomato",
+      "amount": "3"
+    },
+    {
+      "name": "zucchini",
+      "amount": "1 can"
+    },
+    {
+      "name": "feta cheese",
+      "amount": "250 ml"
+    },
+    {
+      "name": "olive oil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "lemon",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "fresh parsley",
+      "amount": "2 tbsp"
+    }
+  ],
+  "instructions": "Combine chickpeas, tomato, and zucchini.\nDress with olive oil and lemon.\nTop with feta and parsley."
+}

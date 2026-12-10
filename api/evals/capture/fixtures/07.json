@@ -1,0 +1,37 @@
+{
+  "id": "07",
+  "type": "pdf",
+  "file": "07.pdf",
+  "title": "Spinach and Ricotta Lasagna",
+  "ingredients": [
+    {
+      "name": "pasta",
+      "amount": "1 can"
+    },
+    {
+      "name": "spinach",
+      "amount": "250 ml"
+    },
+    {
+      "name": "plain yogurt",
+      "amount": "1 cup"
+    },
+    {
+      "name": "tomato",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "dried oregano",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "cheddar cheese",
+      "amount": "2"
+    }
+  ],
+  "instructions": "Layer cooked pasta with wilted spinach and herbed yogurt.\nSpread garlicky tomato sauce between layers.\nTop with cheese and bake until bubbling."
+}

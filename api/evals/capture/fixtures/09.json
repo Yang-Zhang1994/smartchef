@@ -1,0 +1,37 @@
+{
+  "id": "09",
+  "type": "pdf",
+  "file": "09.pdf",
+  "title": "Creamy Tomato Pasta",
+  "ingredients": [
+    {
+      "name": "pasta",
+      "amount": "1 cup"
+    },
+    {
+      "name": "tomato",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "heavy cream",
+      "amount": "1 lb"
+    },
+    {
+      "name": "parmesan cheese",
+      "amount": "2"
+    },
+    {
+      "name": "olive oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "fresh basil",
+      "amount": "2 tbsp"
+    }
+  ],
+  "instructions": "Simmer garlic and tomato in olive oil.\nStir in cream and parmesan for a pink sauce.\nCoat pasta and finish with basil."
+}

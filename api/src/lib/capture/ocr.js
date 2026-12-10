@@ -1,12 +1,12 @@
 /**
  * OCR fallback for photos. tesseract.js is imported lazily so it only costs memory when used,
- * and English data loads from a committed folder (no runtime download).
+ * and English data loads from the @tesseract.js-data/eng package (no runtime download).
  */
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_TESSDATA = path.resolve(here, "../../../evals/capture/tessdata");
+const require = createRequire(import.meta.url);
+const DEFAULT_TESSDATA = path.join(path.dirname(require.resolve("@tesseract.js-data/eng/package.json")), "4.0.0_best_int");
 
 let workerPromise = null;
 
@@ -17,7 +17,7 @@ async function getWorker() {
       return createWorker("eng", 1, {
         langPath: process.env.CAPTURE_TESSDATA_DIR || DEFAULT_TESSDATA,
         cacheMethod: "none",
-        gzip: false,
+        gzip: true,
       });
     })().catch((e) => {
       workerPromise = null;

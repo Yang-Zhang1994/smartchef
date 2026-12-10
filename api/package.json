@@ -14,7 +14,9 @@
     "db:push": "prisma db push",
     "db:seed": "prisma db seed",
     "seed:force-recipes": "SEED_FORCE_RECIPES=1 prisma db seed",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "eval:capture": "node evals/capture/run-eval.mjs",
+    "eval:fixtures": "node evals/capture/generate-fixtures.mjs"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
@@ -26,6 +28,7 @@
     "@opentelemetry/instrumentation-http": "^0.57.2",
     "@opentelemetry/sdk-node": "^0.57.2",
     "@prisma/client": "^6.5.0",
+    "@tesseract.js-data/eng": "^1.0.0",
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
@@ -38,6 +41,8 @@
     "tesseract.js": "^6.0.1"
   },
   "devDependencies": {
+    "pdfkit": "^0.17.2",
+    "sharp": "^0.33.5",
     "supertest": "^7.1.4",
     "vitest": "^3.2.7"
   }

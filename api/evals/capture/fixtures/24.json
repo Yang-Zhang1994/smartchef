@@ -1,0 +1,41 @@
+{
+  "id": "24",
+  "type": "image_clean",
+  "file": "24.png",
+  "title": "Beef Tacos with Fresh Salsa",
+  "ingredients": [
+    {
+      "name": "ground beef",
+      "amount": "250 ml"
+    },
+    {
+      "name": "tomato",
+      "amount": "1 cup"
+    },
+    {
+      "name": "bell pepper",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "cheddar cheese",
+      "amount": "200 g"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "1 lb"
+    },
+    {
+      "name": "paprika",
+      "amount": "1 pinch"
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "lime",
+      "amount": "1 can"
+    }
+  ],
+  "instructions": "Brown beef with onion and paprika.\nDice tomato, pepper, and cilantro for salsa.\nServe in warm shells with cheese and lime."
+}

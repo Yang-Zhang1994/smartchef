@@ -1,0 +1,37 @@
+{
+  "id": "08",
+  "type": "pdf",
+  "file": "08.pdf",
+  "title": "Tomato Garlic Pasta",
+  "ingredients": [
+    {
+      "name": "pasta",
+      "amount": "250 ml"
+    },
+    {
+      "name": "tomato",
+      "amount": "1 cup"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "olive oil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "fresh basil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "parmesan cheese",
+      "amount": "2"
+    },
+    {
+      "name": "salt",
+      "amount": "1 tsp"
+    }
+  ],
+  "instructions": "Cook pasta; gently sauté garlic in olive oil.\nAdd chopped tomato and simmer until saucy.\nToss pasta with sauce, basil, and parmesan."
+}

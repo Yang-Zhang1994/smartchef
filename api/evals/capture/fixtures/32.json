@@ -1,0 +1,37 @@
+{
+  "id": "32",
+  "type": "image_degraded",
+  "file": "32.png",
+  "title": "Lemon Herb Salmon Rice Bowl",
+  "ingredients": [
+    {
+      "name": "salmon fillet",
+      "amount": "250 ml"
+    },
+    {
+      "name": "rice",
+      "amount": "1 cup"
+    },
+    {
+      "name": "lemon",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "fresh parsley",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "olive oil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "butter",
+      "amount": "2 tbsp"
+    }
+  ],
+  "instructions": "Bake salmon with lemon and garlic.\nFlake over steamed rice.\nDrizzle with butter, olive oil, and parsley."
+}

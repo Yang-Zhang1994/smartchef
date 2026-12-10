@@ -1,0 +1,37 @@
+{
+  "id": "11",
+  "type": "pdf",
+  "file": "11.pdf",
+  "title": "Chicken Tikka Masala",
+  "ingredients": [
+    {
+      "name": "chicken breast",
+      "amount": "200 g"
+    },
+    {
+      "name": "tomato",
+      "amount": "1 lb"
+    },
+    {
+      "name": "heavy cream",
+      "amount": "2"
+    },
+    {
+      "name": "ginger",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "ground cumin",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "rice",
+      "amount": "1 cup"
+    }
+  ],
+  "instructions": "Brown chicken with ginger, garlic, and cumin.\nSimmer in tomato until thickened, then stir in cream.\nServe over steamed rice."
+}

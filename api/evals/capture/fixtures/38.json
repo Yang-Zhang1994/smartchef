@@ -1,0 +1,37 @@
+{
+  "id": "38",
+  "type": "image_degraded",
+  "file": "38.png",
+  "title": "Quinoa Veggie Bowl",
+  "ingredients": [
+    {
+      "name": "quinoa",
+      "amount": "3"
+    },
+    {
+      "name": "chickpeas",
+      "amount": "1 can"
+    },
+    {
+      "name": "bell pepper",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "spinach",
+      "amount": "1 cup"
+    },
+    {
+      "name": "lemon",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "olive oil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "ground cumin",
+      "amount": "1 tsp"
+    }
+  ],
+  "instructions": "Cook quinoa and fluff.\nSauté pepper and spinach; add chickpeas and cumin.\nServe bowls with lemon and olive oil."
+}

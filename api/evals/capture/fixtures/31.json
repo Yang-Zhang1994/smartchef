@@ -1,0 +1,37 @@
+{
+  "id": "31",
+  "type": "image_degraded",
+  "file": "31.png",
+  "title": "Baked Salmon with Lemon",
+  "ingredients": [
+    {
+      "name": "salmon fillet",
+      "amount": "1 can"
+    },
+    {
+      "name": "lemon",
+      "amount": "250 ml"
+    },
+    {
+      "name": "olive oil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "fresh parsley",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "salt",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "black pepper",
+      "amount": "1 pinch"
+    }
+  ],
+  "instructions": "Place salmon on a lined sheet.\nDrizzle olive oil, garlic, lemon, salt, and pepper.\nBake at 400°F until flaky, about 12 minutes."
+}

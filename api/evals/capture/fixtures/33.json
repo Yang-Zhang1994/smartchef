@@ -1,0 +1,37 @@
+{
+  "id": "33",
+  "type": "image_degraded",
+  "file": "33.png",
+  "title": "Garlic Lemon Shrimp Pasta",
+  "ingredients": [
+    {
+      "name": "shrimp",
+      "amount": "1 cup"
+    },
+    {
+      "name": "pasta",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "lemon",
+      "amount": "1 lb"
+    },
+    {
+      "name": "olive oil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "fresh parsley",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "butter",
+      "amount": "1 tbsp"
+    }
+  ],
+  "instructions": "Cook pasta; sauté shrimp with garlic in butter.\nDeglaze with lemon and olive oil.\nToss with pasta and parsley."
+}

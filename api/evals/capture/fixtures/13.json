@@ -1,0 +1,41 @@
+{
+  "id": "13",
+  "type": "pdf",
+  "file": "13.pdf",
+  "title": "Vegetable Stir-Fry",
+  "ingredients": [
+    {
+      "name": "broccoli",
+      "amount": "2"
+    },
+    {
+      "name": "bell pepper",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "carrot",
+      "amount": "1 can"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "ginger",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "sesame oil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "rice",
+      "amount": "1 lb"
+    }
+  ],
+  "instructions": "Cut vegetables evenly for quick cooking.\nStir-fry over high heat with garlic and ginger.\nSeason with soy sauce and sesame oil; serve over rice."
+}

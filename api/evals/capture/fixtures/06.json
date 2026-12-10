@@ -1,0 +1,37 @@
+{
+  "id": "06",
+  "type": "pdf",
+  "file": "06.pdf",
+  "title": "Creamy Mushroom Risotto",
+  "ingredients": [
+    {
+      "name": "rice",
+      "amount": "3"
+    },
+    {
+      "name": "mushroom",
+      "amount": "1 can"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "250 ml"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "parmesan cheese",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "butter",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "vegetable stock",
+      "amount": "1 lb"
+    }
+  ],
+  "instructions": "Toast rice in butter, then add warm stock ladle by ladle.\nSauté mushrooms with garlic and fold in at the end.\nFinish with parmesan and adjust seasoning."
+}

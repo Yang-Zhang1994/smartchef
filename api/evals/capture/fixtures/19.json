@@ -1,0 +1,37 @@
+{
+  "id": "19",
+  "type": "pdf",
+  "file": "19.pdf",
+  "title": "Soy-Ginger Tofu Stir-Fry",
+  "ingredients": [
+    {
+      "name": "tofu",
+      "amount": "200 g"
+    },
+    {
+      "name": "broccoli",
+      "amount": "1 lb"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "ginger",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "sesame oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "rice",
+      "amount": "1 cup"
+    }
+  ],
+  "instructions": "Crisp tofu cubes in a hot pan.\nAdd broccoli, ginger, and garlic.\nFinish with soy sauce and serve over rice."
+}

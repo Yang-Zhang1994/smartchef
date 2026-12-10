@@ -1,0 +1,37 @@
+{
+  "id": "12",
+  "type": "pdf",
+  "file": "12.pdf",
+  "title": "Beef and Broccoli",
+  "ingredients": [
+    {
+      "name": "ground beef",
+      "amount": "1 lb"
+    },
+    {
+      "name": "broccoli",
+      "amount": "2"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "ginger",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "rice",
+      "amount": "1 cup"
+    },
+    {
+      "name": "sesame oil",
+      "amount": "2 tbsp"
+    }
+  ],
+  "instructions": "Stir-fry beef until browned; set aside.\nFlash-cook broccoli with garlic and ginger.\nReturn beef, add soy sauce, serve over rice with sesame oil."
+}

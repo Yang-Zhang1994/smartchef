@@ -1,0 +1,37 @@
+{
+  "id": "23",
+  "type": "image_clean",
+  "file": "23.png",
+  "title": "Mushroom Fried Rice",
+  "ingredients": [
+    {
+      "name": "rice",
+      "amount": "1 can"
+    },
+    {
+      "name": "mushroom",
+      "amount": "250 ml"
+    },
+    {
+      "name": "eggs",
+      "amount": "1 cup"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "green peas",
+      "amount": "1 lb"
+    },
+    {
+      "name": "sesame oil",
+      "amount": "1 tbsp"
+    }
+  ],
+  "instructions": "Use day-old rice for best texture.\nScramble eggs, then stir-fry mushrooms and garlic.\nToss rice with soy, peas, and eggs."
+}

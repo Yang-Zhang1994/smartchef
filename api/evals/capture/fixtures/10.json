@@ -1,0 +1,37 @@
+{
+  "id": "10",
+  "type": "pdf",
+  "file": "10.pdf",
+  "title": "One-Pot Pasta Primavera",
+  "ingredients": [
+    {
+      "name": "pasta",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "zucchini",
+      "amount": "200 g"
+    },
+    {
+      "name": "bell pepper",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "tomato",
+      "amount": "2"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "olive oil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "parmesan cheese",
+      "amount": "250 ml"
+    }
+  ],
+  "instructions": "Cook pasta with vegetables in lightly salted water.\nDrain, reserving liquid; toss with garlic oil.\nAdd parmesan and a splash of pasta water."
+}

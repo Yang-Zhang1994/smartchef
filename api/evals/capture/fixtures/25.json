@@ -1,0 +1,37 @@
+{
+  "id": "25",
+  "type": "image_clean",
+  "file": "25.png",
+  "title": "Huevos Rancheros",
+  "ingredients": [
+    {
+      "name": "eggs",
+      "amount": "1 cup"
+    },
+    {
+      "name": "black beans",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "tomato",
+      "amount": "200 g"
+    },
+    {
+      "name": "bell pepper",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "cheddar cheese",
+      "amount": "2"
+    },
+    {
+      "name": "hot sauce",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "1 can"
+    }
+  ],
+  "instructions": "Simmer tomato, pepper, and onion for ranchero sauce.\nWarm beans; fry eggs sunny-side up.\nLayer beans, eggs, cheese, and hot sauce."
+}

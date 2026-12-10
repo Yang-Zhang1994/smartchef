@@ -1,0 +1,37 @@
+{
+  "id": "17",
+  "type": "pdf",
+  "file": "17.pdf",
+  "title": "Shrimp Pad Thai",
+  "ingredients": [
+    {
+      "name": "shrimp",
+      "amount": "1 cup"
+    },
+    {
+      "name": "pasta",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "peanut butter",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "lime",
+      "amount": "1 lb"
+    },
+    {
+      "name": "soy sauce",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "eggs",
+      "amount": "3"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    }
+  ],
+  "instructions": "Soak noodles (pasta) until pliable.\nStir-fry shrimp and garlic, push aside and scramble eggs.\nToss with soy, lime, and peanut butter sauce."
+}

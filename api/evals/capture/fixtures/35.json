@@ -1,0 +1,41 @@
+{
+  "id": "35",
+  "type": "image_degraded",
+  "file": "35.png",
+  "title": "Greek Salad with Feta",
+  "ingredients": [
+    {
+      "name": "tomato",
+      "amount": "200 g"
+    },
+    {
+      "name": "zucchini",
+      "amount": "1 lb"
+    },
+    {
+      "name": "feta cheese",
+      "amount": "2"
+    },
+    {
+      "name": "olive oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "lemon",
+      "amount": "1 can"
+    },
+    {
+      "name": "dried oregano",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "salt",
+      "amount": "1 pinch"
+    },
+    {
+      "name": "black pepper",
+      "amount": "1 tsp"
+    }
+  ],
+  "instructions": "Cube tomato and zucchini.\nToss with olive oil, lemon, oregano, salt, and pepper.\nCrumble feta on top."
+}

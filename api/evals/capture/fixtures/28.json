@@ -1,0 +1,41 @@
+{
+  "id": "28",
+  "type": "image_clean",
+  "file": "28.png",
+  "title": "Black Bean Burrito Bowl",
+  "ingredients": [
+    {
+      "name": "black beans",
+      "amount": "1 lb"
+    },
+    {
+      "name": "rice",
+      "amount": "2"
+    },
+    {
+      "name": "tomato",
+      "amount": "3"
+    },
+    {
+      "name": "bell pepper",
+      "amount": "1 pinch"
+    },
+    {
+      "name": "cheddar cheese",
+      "amount": "250 ml"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "1 cup"
+    },
+    {
+      "name": "ground cumin",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "fresh cilantro",
+      "amount": "2 tbsp"
+    }
+  ],
+  "instructions": "Season beans with cumin and onion.\nLayer rice, beans, tomato, and pepper.\nTop with cheese and cilantro."
+}

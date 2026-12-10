@@ -1,0 +1,41 @@
+{
+  "id": "05",
+  "type": "pdf",
+  "file": "05.pdf",
+  "title": "Minestrone",
+  "ingredients": [
+    {
+      "name": "pasta",
+      "amount": "2"
+    },
+    {
+      "name": "tomato",
+      "amount": "3"
+    },
+    {
+      "name": "carrot",
+      "amount": "1 can"
+    },
+    {
+      "name": "celery",
+      "amount": "250 ml"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "1 cup"
+    },
+    {
+      "name": "vegetable stock",
+      "amount": "1/2 cup"
+    },
+    {
+      "name": "green beans",
+      "amount": "200 g"
+    },
+    {
+      "name": "dried oregano",
+      "amount": "1 tsp"
+    }
+  ],
+  "instructions": "Sweat onion, carrot, and celery in olive oil.\nAdd tomato, stock, and beans; simmer 25 minutes.\nStir in pasta and oregano; cook until pasta is tender."
+}

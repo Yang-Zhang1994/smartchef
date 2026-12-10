@@ -1,0 +1,41 @@
+{
+  "id": "14",
+  "type": "pdf",
+  "file": "14.pdf",
+  "title": "Thai Green Curry with Vegetables",
+  "ingredients": [
+    {
+      "name": "coconut milk",
+      "amount": "3"
+    },
+    {
+      "name": "bell pepper",
+      "amount": "1 pinch"
+    },
+    {
+      "name": "zucchini",
+      "amount": "250 ml"
+    },
+    {
+      "name": "ginger",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "fish sauce",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "fresh basil",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "rice",
+      "amount": "2"
+    }
+  ],
+  "instructions": "Simmer coconut milk with ginger and garlic.\nAdd vegetables and fish sauce; cook until tender.\nFinish with basil and serve with rice."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "04",
+  "type": "pdf",
+  "file": "04.pdf",
+  "title": "Caprese Salad",
+  "ingredients": [
+    {
+      "name": "tomato",
+      "amount": "1 lb"
+    },
+    {
+      "name": "fresh basil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "olive oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "apple cider vinegar",
+      "amount": "1 tbsp"
+    },
+    {
+      "name": "salt",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "black pepper",
+      "amount": "1 pinch"
+    }
+  ],
+  "instructions": "Slice tomatoes and arrange with basil leaves.\nDrizzle olive oil and a splash of vinegar.\nFinish with salt and cracked pepper."
+}

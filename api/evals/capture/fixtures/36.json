@@ -1,0 +1,41 @@
+{
+  "id": "36",
+  "type": "image_degraded",
+  "file": "36.png",
+  "title": "Ratatouille",
+  "ingredients": [
+    {
+      "name": "zucchini",
+      "amount": "1 lb"
+    },
+    {
+      "name": "eggplant",
+      "amount": "2"
+    },
+    {
+      "name": "tomato",
+      "amount": "3"
+    },
+    {
+      "name": "bell pepper",
+      "amount": "1 pinch"
+    },
+    {
+      "name": "yellow onion",
+      "amount": "250 ml"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "olive oil",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "fresh basil",
+      "amount": "2 tbsp"
+    }
+  ],
+  "instructions": "Slice vegetables evenly.\nLayer in a baking dish with garlic and olive oil.\nBake until tender; finish with basil."
+}

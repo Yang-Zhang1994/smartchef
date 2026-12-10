@@ -1,0 +1,37 @@
+{
+  "id": "39",
+  "type": "image_degraded",
+  "file": "39.png",
+  "title": "Coconut Curry Lentils",
+  "ingredients": [
+    {
+      "name": "red lentils",
+      "amount": "1 can"
+    },
+    {
+      "name": "coconut milk",
+      "amount": "250 ml"
+    },
+    {
+      "name": "ginger",
+      "amount": "2 tbsp"
+    },
+    {
+      "name": "garlic",
+      "amount": "2 cloves"
+    },
+    {
+      "name": "tomato",
+      "amount": "200 g"
+    },
+    {
+      "name": "ground cumin",
+      "amount": "1 tsp"
+    },
+    {
+      "name": "spinach",
+      "amount": "2"
+    }
+  ],
+  "instructions": "Simmer lentils in coconut milk with ginger and garlic.\nStir in tomato and cumin.\nWilt spinach before serving."
+}
